@@ -34,12 +34,7 @@ This guide is in English. The documents in `docs/`, the comments in the code and
 
 ## How it works
 
-```
-Taskbar app  ────────┐
-                     ├──►  Engine, on the PC  ──►  Air conditioner
-Android app  ────────┤                                    ▲
-                     └────────  if the PC isn't there  ───┘
-```
+![The engine, on the PC, sends the orders to the AC and checks that they were carried out. The Android app asks the engine and, if the PC is off, talks straight to the AC and runs the schedules. SmartLife is used only once, to get the AC's key](docs/en/funciona.svg)
 
 The **engine** is a program with no window. It keeps the schedules, sends the orders to the AC and checks that they were carried out. Opening the PC app starts the engine, and if you close the app your schedules still run.
 

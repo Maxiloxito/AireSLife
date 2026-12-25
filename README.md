@@ -32,12 +32,7 @@ El problema: SmartLife va lenta, sus funciones se quedan cortas y sus automatiza
 
 ## Cómo funciona
 
-```
-App de la barra de tareas  ──┐
-                             ├──►  Motor, en el PC  ──►  Aire acondicionado
-App de Android  ─────────────┤                                   ▲
-                             └────────  si el PC no está  ───────┘
-```
+![El motor, en el PC, le ordena al aire y comprueba que cumpla. La app de Android le pide las cosas al motor y, si el PC está apagado, le habla directo al aire y cumple los horarios. SmartLife se usa una sola vez, para sacar la clave del aire](docs/funciona.svg)
 
 El **motor** es un programa sin ventana que guarda los horarios, le da las órdenes al aire y comprueba que se cumplan. Al abrir la app del PC parte el motor, y si la cierras los horarios se siguen cumpliendo.
 
