@@ -55,7 +55,7 @@ namespace Aire
         string pagina = "Principal", paso = "Codigo", mensaje, horariosVistos, celularesVistos;
         DateTime mensajeHasta, inicio = DateTime.Now;
         bool abierto, mostrando, enviando, leyendo;
-        static int avisoVisto; // de todos los tableros: al cambiar de idioma no vuelve un aviso ya quitado
+        int avisoVisto; // recién cerrado: una lectura que venía en camino todavía lo trae
         int vueltas, intento, grados = 22;
 
         public Tablero()
@@ -85,7 +85,13 @@ namespace Aire
             De<Opciones>("Modo").AlElegir += v => Pedir("modo", v);
             De<Opciones>("Ventilador").AlElegir += v => Pedir("ventilador", v);
             Al(De<CheckBox>("Dormir"), v => Pedir("dormir", v));
-            De<Button>("Entendido").Click += delegate { avisoVisto = estado.avisos.Max(a => a.id); Mostrar(); };
+            De<Button>("Entendido").Click += async delegate
+            {
+                avisoVisto = estado.avisos.Max(a => a.id);
+                Mostrar();
+                try { await Motor.Pedir<object>("/visto", new { id = avisoVisto }); }
+                catch (Exception) { } // el motor se detuvo justo ahora: a lo más, saldrá una vez más
+            };
             espera.Tick += delegate { Enviar(); };
 
             // Los botones de volver llevan en Tag la página a la que van.
@@ -409,7 +415,7 @@ namespace Aire
             De<TextBlock>("ProximoCuando").Text = cuando == "" ? Idioma.T("Agrega un horario") : cuando;
             De<Grid>("Aviso").Visibility = aviso == null ? Visibility.Collapsed : Visibility.Visible;
             De<Grid>("Banda").IsEnabled = aviso == null;
-            if (aviso != null) De<TextBlock>("TextoAviso").Text = Hora(aviso.momento) + "  " + aviso.texto;
+            if (aviso != null) De<TextBlock>("TextoAviso").Text = (Local(aviso.momento).Date == DateTime.Today ? "" : Mayuscula(Dia(aviso.momento)) + " ") + Hora(aviso.momento) + "  " + aviso.texto;
 
             string resumen = !hay ? titulo : (string)Ver("modo") == "fan" ? Idioma.T("{0}° en la habitación. {1}.", Ver("ambiente"), titulo) : Idioma.T("{0}° en la habitación, {1}° pedidos. {2}.", Ver("ambiente"), Ver("deseada"), titulo);
             barra.Mostrar(estado, Ver, aviso != null, resumen + "\n" + proximo + " " + cuando);

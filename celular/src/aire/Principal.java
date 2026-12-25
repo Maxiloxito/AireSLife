@@ -84,7 +84,12 @@ public final class Principal extends Activity {
         opciones(R.id.modo).alElegir(v -> pedir("modo", v));
         opciones(R.id.ventilador).alElegir(v -> pedir("ventilador", v));
         this.<Switch>findViewById(R.id.dormir).setOnCheckedChangeListener((s, si) -> { if (!mostrando) pedir("dormir", si); });
-        al(R.id.entendido, () -> { vistos.edit().putLong("hasta", ultimoAviso().optLong("momento")).apply(); mostrar(); });
+        al(R.id.entendido, () -> {
+            JSONObject aviso = ultimoAviso();
+            vistos.edit().putLong("hasta", aviso.optLong("momento")).apply();
+            mostrar();
+            if (aviso.has("id")) ordenes.execute(() -> motor.cerrarAviso(aviso.optInt("id"))); // los de este celular no tienen número
+        });
         for (int id : new int[] {R.id.vincular_de_nuevo, R.id.otro_pc}) al(id, () -> { otraVez = true; ir(R.id.vincular, false); actualizar(); });
         al(R.id.es_el_mismo, () -> {
             esElMismo = true;
@@ -431,7 +436,11 @@ public final class Principal extends Activity {
         habilitar(R.id.ir_horarios, estado != null);
         habilitar(R.id.ir_historial, estado != null);
         ver(R.id.aviso, aviso != null);
-        if (aviso != null) poner(R.id.texto_aviso, Horario.hora(aviso.optLong("momento")) + "  " + aviso.optString("texto"));
+        if (aviso != null) {
+            long momento = aviso.optLong("momento");
+            boolean deHoy = Horario.local(momento).toLocalDate().equals(LocalDate.now());
+            poner(R.id.texto_aviso, (deHoy ? "" : Textos.mayuscula(dia(momento)) + " ") + Horario.hora(momento) + "  " + aviso.optString("texto"));
+        }
         boolean perdido = estado == null && problema != 0;
         poner(R.id.nota_horarios, getString(perdido ? R.string.horarios_viejos : solo ? R.string.los_cumple_celular : R.string.los_cumple_pc));
         this.<TextView>findViewById(R.id.nota_horarios).setTextColor(getColor(perdido ? R.color.ambar : R.color.suave));

@@ -57,7 +57,7 @@
   <string name="aviso_fracaso">No se pudo {que}, programado para {para}: {motivo}. {como}</string>
   <string name="aviso_resuelto">Resuelto: a las {hora} sí se pudo {que}.</string>
   <string name="aviso_falla">El aire marca una falla. Mira su pantalla y revisa el agua.</string>
-  <string name="error_interno">Error interno del motor: {error} en {archivo}, línea {linea}.</string>
+  <string name="error_interno">La app tuvo un error y siguió intentando. Si se repite, avisa en GitHub: {error} en {archivo}, línea {linea}.</string>
 
   <!-- Consejos, si los horarios lo hacen partir muy seguido. Los números están en horario.py -->
   <string name="descansa_poco">A las {hora} vuelve a encenderse sin descansar ni 10 minutos. Sepáralos más: partir muy seguido gasta el compresor.</string>

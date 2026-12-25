@@ -116,7 +116,7 @@ When it connects, the app first reads how your AC arranges its data. If it doesn
 
 | PowerShell command | What it does |
 |---|---|
-| `~\aire-motor\aire estado` | How the AC is, what comes next and the notices of the last day |
+| `~\aire-motor\aire estado` | How the AC is, what comes next and the new notices |
 | `~\aire-motor\aire apagar` | Turns it off and checks that it did |
 | `~\aire-motor\aire encender frio 22 alto` | Turns it on in cool mode, at 22 °C and high fan speed |
 | `~\aire-motor\aire programar apagar 01:00` | Turns it off at 01:00 every day. You can end with `lun,mar,vie` (Monday, Tuesday, Friday) or `una-vez` (just once) |

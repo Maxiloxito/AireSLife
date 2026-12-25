@@ -136,6 +136,12 @@ final class Motor {
         }
     }
 
+    /** La persona cerró un aviso del PC, y con él los de antes: que allá tampoco salgan de nuevo. */
+    void cerrarAviso(int id) {
+        try { pc.pedir("/visto", json("id", id), 1500); }
+        catch (IOException | Pc.Rechazo e) { } // se fue recién, o es un motor de antes: allá se cierra aparte
+    }
+
     private JSONObject estado() throws IOException, Pc.Rechazo {
         long reloj = SystemClock.elapsedRealtime();
         JSONObject delPc = reloj < mirarPc ? null : conPc(700);

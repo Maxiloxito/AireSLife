@@ -44,7 +44,7 @@ Mientras el PC está, solo el motor habla con el aire, y las apps hablan con el 
 | `celulares.py` | Los celulares vinculados, y la entrada cifrada que usan |
 | `textos.py` y `textos/` | Lo que dice el motor, en español y en inglés. La app de Android usa los mismos archivos |
 | `mando.py` | Los comandos (`aire estado`, `aire programar`...) |
-| `probar.py` | 29 pruebas con un aire simulado que se corta, no obedece, pierde órdenes o manda estados viejos, y con una cuenta y un celular simulados |
+| `probar.py` | 30 pruebas con un aire simulado que se corta, no obedece, pierde órdenes o manda estados viejos, y con una cuenta y un celular simulados |
 
 `instalar.ps1` copia el motor a `%USERPROFILE%\aire-motor`, fuera de OneDrive, y compila ahí la app. En esa carpeta quedan también las librerías (`venv\`), la clave del aire (`aire.json`), los horarios y el historial (`motor.db`).
 
@@ -65,7 +65,7 @@ Así corre "apagar a la 1:00":
 | 03:00 | Si no pudo, lo deja anotado como no cumplido y avisa |
 | Al terminar | Guarda la hora, los intentos y el resultado |
 
-Dentro de cada intento, la orden se repite cada 2 segundos por si se perdió en el camino. Los avisos se ven en las apps, y en la barra de tareas con un punto naranjo junto a la temperatura. Un celular vinculado además se despierta en cada horario y muestra como notificación los que haya.
+Dentro de cada intento, la orden se repite cada 2 segundos por si se perdió en el camino. Los avisos se ven en las apps, y en la barra de tareas con un punto naranjo junto a la temperatura. El motor recuerda los que cerraste, así que no vuelven a salir en el PC ni en los celulares; en el historial quedan. Un celular vinculado además se despierta en cada horario y muestra como notificación los que haya.
 
 ### 4. Un enchufe que mide
 
@@ -117,7 +117,7 @@ Rust tendría sentido si más adelante el motor se muda a un chip pequeño, como
 | `Motor.cs` | Le habla al motor, y lo echa a andar si no está funcionando |
 | `Idioma.cs` | Los textos en inglés. El idioma es el de Windows, o el que se elija en Ajustes |
 | `Programa.cs` | El arranque, con una sola app abierta a la vez |
-| `probar.ps1` | Maneja la app completa contra el aire simulado, y revisa que no falte ningún texto en inglés: 52 comprobaciones |
+| `probar.ps1` | Maneja la app completa contra el aire simulado, y revisa que no falte ningún texto en inglés: 53 comprobaciones |
 
 - **El panel toma el color de la temperatura de la habitación**, de azul a los 16° a granate a los 32°. Cada número va a la altura de su grado, y la línea entre los dos es lo que falta.
 - **Nada se muestra como hecho hasta que el aire lo confirma.** Mientras tanto, la marca queda hueca.
@@ -149,7 +149,7 @@ Se ve y se porta como el panel de Windows. Le habla al motor, y si el PC no est�
 | `Textos.java` | Arma las frases, con los textos del motor |
 | `Escala.java`, `Opciones.java`, `Tonos.java` y `Suave.java` | El termómetro, las opciones que se deslizan, los colores y el movimiento |
 
-En `celular/` están también lo que se ve (`res/`), `compilar.ps1`, que arma el APK, y `probar.py`, que maneja la app completa en un emulador, con el PC y sin él: 45 comprobaciones. Con `-Prueba`, `compilar.ps1` arma otra app, que habla solo con el aire simulado. Antes de armar cualquiera de las dos revisa que saquen las mismas cuentas que el motor.
+En `celular/` están también lo que se ve (`res/`), `compilar.ps1`, que arma el APK, y `probar.py`, que maneja la app completa en un emulador, con el PC y sin él: 46 comprobaciones. Con `-Prueba`, `compilar.ps1` arma otra app, que habla solo con el aire simulado. Antes de armar cualquiera de las dos revisa que saquen las mismas cuentas que el motor.
 
 - **Se vincula comparando un número, sin escribir claves.** El PC y el celular lo calculan con el certificado que vio cada uno, y la persona lo acepta en los dos lados. Si otro equipo de la red se metiera entre medio, los números no serían iguales.
 - **Después se reconocen solos.** El celular recuerda la huella del certificado del PC, y el PC, el sello de la llave que le dio al celular. Todo va cifrado.

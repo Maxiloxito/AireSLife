@@ -22,7 +22,7 @@ function Horarios { , @((Pedir /estado).automatizaciones) } # la coma evita que 
 function Simular($que) { $motor.StandardInput.WriteLine($que) }
 function Esperar($que, [scriptblock]$condicion) {
     foreach ($i in 1..80) { try { if (& $condicion) { "BIEN  $que"; return } } catch { }; Start-Sleep -Milliseconds 100 }
-    throw "MAL   $que"
+    throw "MAL   $que$(if ($app -and -not (Panel)) { '. El panel estaba cerrado: ¿hubo un clic en otra parte?' })"
 }
 function Buscar($nombre) {
     $de = { param($propiedad) New-Object Windows.Automation.PropertyCondition $propiedad, $nombre }
@@ -124,7 +124,8 @@ try {
     Usar Volver
 
     Simular '15 2'; Esperar 'una falla del aire se avisa' { (Dice TextoAviso) -match 'marca una falla' }
-    Usar Entendido; Esperar 'el aviso se puede quitar' { -not (Buscar TextoAviso) }
+    Usar Entendido; Esperar 'el aviso se puede cerrar' { -not (Buscar TextoAviso) }
+    Esperar 'y el motor lo recuerda, para que no salga de nuevo' { (Pedir /estado).avisos.Count -eq 0 }
     Simular 'responde false'; Esperar 'se nota si el aire no responde' { (Dice Titulo) -eq 'El aire no responde' -and -not (Buscar Encender).Current.IsEnabled }
     Simular 'responde true'; Esperar 'y cuando vuelve' { (Dice Titulo) -eq 'Encendido en frío' }
 
@@ -151,6 +152,7 @@ try {
     [void](Pedir /programar '{"cambios": {"encendido": false}, "hora": "01:00", "dias": "0123456"}')
     Usar Ajustes; Usar English; Esperar 'cambiar a inglés' { Buscar 'Stop everything' }
     Tecla 27; Esperar 'también lo que dice el motor' { (Dice Titulo) -eq 'On in cool mode' -and (Dice Proximo) -eq 'Turn off' }
+    if (Buscar TextoAviso) { throw 'MAL   el aviso cerrado volvió a salir en el panel nuevo' }
     Usar Settings; Usar 'Stop everything'
     Esperar 'detener todo cierra la app y el motor' { $app.HasExited -and $motor.HasExited }
 } finally {

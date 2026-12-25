@@ -456,6 +456,18 @@ def prueba_falla():
     assert len(n.avisos()) == 1 and "marca una falla" in n.avisos()[0], "un solo aviso por la misma falla"
 
 
+def prueba_cerrar_un_aviso():
+    n = Noche()
+    n.motor.anotar("aviso", "aviso_falla")
+    a_la_vista, = n.motor.resumen()["avisos"]
+    n.motor.anotar("aviso", "aviso_falla")  # llega justo cuando la persona cierra el otro
+    n.motor.cerrar_aviso(a_la_vista["id"])
+    n.reiniciar()
+    nuevo, = n.motor.resumen()["avisos"]
+    assert nuevo["id"] > a_la_vista["id"], "el cerrado no vuelve al partir de nuevo, y el que no alcanzó a ver sigue ahí"
+    assert len(n.avisos()) == 2, "en el historial quedan los dos"
+
+
 def prueba_pedidos():
     n = Noche()
     n.motor.ciclo()
@@ -573,6 +585,9 @@ def prueba_celular():
     m.revisar()
     assert c.pedir("GET", "/estado")[1]["aire"]["encendido"] and c.pedir("POST", "/orden", cambios=APAGAR)[1]["cumplida"]
     assert not n.d.encendido and c.pedir("GET", "/historial")[1][0]["texto"].startswith("El aire quedó apagado")
+    n.motor.anotar("aviso", "aviso_falla")
+    aviso, = c.pedir("GET", "/estado")[1]["avisos"]
+    assert c.pedir("POST", "/visto", id=aviso["id"])[0] == 200 and not n.motor.resumen()["avisos"], "cerrado en el celular, tampoco sale en el PC"
     assert c.pedir("GET", "/aire")[1] == n.aire.datos, "con esto sigue usándolo si el PC se apaga"
     c.copia = c.pedir("GET", "/estado")[1]["copia"]
     assert c.pedir("GET", "/estado")[1]["atrasados"] == [], "el PC sabe que el celular ya guardó los horarios"
@@ -707,19 +722,20 @@ def prueba_a_la_vez():
 
 
 def prueba_base_de_antes():
-    """La que dejó la primera versión: sin las columnas nuevas, y con las frases ya escritas."""
-    base = Path(tempfile.mkdtemp()) / "motor.db"
-    db = sqlite3.connect(base)
-    db.executescript("""
-        CREATE TABLE historial (id INTEGER PRIMARY KEY, momento INTEGER NOT NULL, tipo TEXT NOT NULL, texto TEXT NOT NULL, cambios TEXT,
-            automatizacion INTEGER, intentos INTEGER NOT NULL DEFAULT 0, pendiente INTEGER NOT NULL DEFAULT 0, UNIQUE (automatizacion, momento));
-        CREATE TABLE celulares (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT NOT NULL, sello TEXT NOT NULL, desde INTEGER NOT NULL);
-        INSERT INTO historial (momento, tipo, texto) VALUES (1, 'motor', 'El motor empezó a funcionar.');
-        INSERT INTO celulares (nombre, sello, desde) VALUES ('Un celular', 'x', 1);""")
-    db.close()
-    m = Motor(None, base)
-    m.anotar("motor", "motor_empezo")
-    assert [h["texto"] for h in m.ultimos()] == ["El motor empezó a funcionar."] * 2 and m.resumen()["atrasados"] == ["Un celular"]
+    """Las que dejaron las versiones anteriores: sin las columnas nuevas, y la primera, con las frases ya escritas."""
+    for datos in "", "datos TEXT,":
+        base = Path(tempfile.mkdtemp()) / "motor.db"
+        db = sqlite3.connect(base)
+        db.executescript(f"""
+            CREATE TABLE historial (id INTEGER PRIMARY KEY, momento INTEGER NOT NULL, tipo TEXT NOT NULL, texto TEXT NOT NULL, cambios TEXT,
+                automatizacion INTEGER, intentos INTEGER NOT NULL DEFAULT 0, pendiente INTEGER NOT NULL DEFAULT 0, {datos} UNIQUE (automatizacion, momento));
+            CREATE TABLE celulares (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT NOT NULL, sello TEXT NOT NULL, desde INTEGER NOT NULL);
+            INSERT INTO historial (momento, tipo, texto) VALUES (1, 'motor', 'El motor empezó a funcionar.');
+            INSERT INTO celulares (nombre, sello, desde) VALUES ('Un celular', 'x', 1);""")
+        db.close()
+        m = Motor(None, base)
+        m.anotar("motor", "motor_empezo")
+        assert [h["texto"] for h in m.ultimos()] == ["El motor empezó a funcionar."] * 2 and m.resumen()["atrasados"] == ["Un celular"]
 
 
 def prueba_sin_pc():

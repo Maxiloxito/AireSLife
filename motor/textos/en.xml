@@ -52,7 +52,7 @@
   <string name="aviso_fracaso">Could not {que}, scheduled for {para}: {motivo}. {como}</string>
   <string name="aviso_resuelto">Solved at {hora}: {que}.</string>
   <string name="aviso_falla">The AC reports a fault. Look at its display and check the water.</string>
-  <string name="error_interno">Internal error in the Aire service: {error} in {archivo}, line {linea}.</string>
+  <string name="error_interno">The app hit an error and kept trying. If it happens again, report it on GitHub: {error} in {archivo}, line {linea}.</string>
 
   <string name="descansa_poco">At {hora} it turns on again after resting less than 10 minutes. Space them out: starting too often wears out the compressor.</string>
   <string name="anda_poco">At {hora} it turns off after running less than 10 minutes. Give it longer: starting too often wears out the compressor.</string>

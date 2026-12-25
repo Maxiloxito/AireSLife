@@ -40,6 +40,7 @@ Cada fase termina con algo que se puede comprobar. «Con el aire real» quiere d
 - [x] Usarla en un celular real con el PC suspendido y el aire real. El 25-12-2026: tardó unos segundos en seguir sola, y funcionó.
 - [x] Encender y apagar por intervalos. Con el aire real, el 25-12-2026: el PC cumplió cuatro horarios seguidos, en ventilación.
 - [x] Cerrar el panel del PC con un clic en otra parte. Se quedaba abierto si la app partía mientras se usaba otra ventana, y al tocar los números se volvía a abrir. Corregido el 25-12-2026.
+- [x] Que un aviso cerrado no vuelva a salir. El PC lo olvidaba al abrir la app de nuevo, y en el celular había que cerrarlo aparte. Además parecía de hoy aunque fuera de ayer. Corregido el 25-12-2026.
 - [ ] Cumplir los horarios así: una noche completa con el PC apagado y el aire real.
 - [x] En español y en inglés, las dos apps, el motor y la guía. El 25-12-2026.
 - [x] Descargar la app de Android ya armada y firmada, sin Android Studio. El 25-12-2026.

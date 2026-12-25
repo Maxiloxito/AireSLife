@@ -12,7 +12,7 @@ PUERTO = int(os.environ.get("AIRE_PUERTO", 8765))
 AIRE = r"~\aire-motor\aire"  # así se escribe en PowerShell
 DIAS = TEXTOS["es"]["dias"].split(",")
 AYUDA = f"""Comandos. Se escriben con la ruta completa, por ejemplo {AIRE} estado
-  aire estado                             cómo está el aire, qué viene y los últimos avisos
+  aire estado                             cómo está el aire, qué viene y los avisos nuevos
   aire apagar                             lo apaga y comprueba que se apagó
   aire encender frio 22 alto              lo enciende así; también sirve solo «encender»
   aire 24                                 cambia solo la temperatura
@@ -98,7 +98,7 @@ def estado():
         print(f"  {auto['id']}  {describir(auto)}")
     if r["consejo"]:
         print(r["consejo"])
-    print("\nAvisos de las últimas 24 horas:" if r["avisos"] else "\nSin avisos en las últimas 24 horas.")
+    print("\nAvisos nuevos:" if r["avisos"] else "\nSin avisos nuevos.")
     for aviso in r["avisos"]:
         print(f"  {local(aviso['momento']):%d-%m %H:%M}  {aviso['texto']}")
 

@@ -114,7 +114,7 @@ Al conectarse, la app primero lee cómo ordena sus datos tu aire. Si no lo recon
 
 | Comando de PowerShell | Qué hace |
 |---|---|
-| `~\aire-motor\aire estado` | Cómo está el aire, qué viene y los avisos del último día |
+| `~\aire-motor\aire estado` | Cómo está el aire, qué viene y los avisos nuevos |
 | `~\aire-motor\aire apagar` | Lo apaga y comprueba que se apagó |
 | `~\aire-motor\aire encender frio 22 alto` | Lo enciende así |
 | `~\aire-motor\aire programar apagar 01:00` | Todos los días. También `lun,mar,vie` o `una-vez` al final |

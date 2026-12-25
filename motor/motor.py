@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS historial (
     intentos INTEGER NOT NULL DEFAULT 0,
     pendiente INTEGER NOT NULL DEFAULT 0,
     datos TEXT,                -- lo que completa el texto, en JSON
+    visto INTEGER NOT NULL DEFAULT 0,  -- si es un aviso y la persona ya lo cerró
     UNIQUE (automatizacion, momento)
 );
 """
@@ -70,8 +71,9 @@ class Motor:
         self.db = sqlite3.connect(base, check_same_thread=False, isolation_level=None, cached_statements=0)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(TABLAS)
-        with suppress(sqlite3.OperationalError):  # las bases de antes no la tenían
-            self.db.execute("ALTER TABLE historial ADD COLUMN datos TEXT")
+        for columna in "datos TEXT", "visto INTEGER NOT NULL DEFAULT 0":
+            with suppress(sqlite3.OperationalError):  # las bases de antes no la tenían
+                self.db.execute(f"ALTER TABLE historial ADD COLUMN {columna}")
         self.estado, self.leido = {}, None  # lo último que informó el aire, y cuándo
         self.duda = False  # si la última orden quedó sin confirmar
         self.caido = None  # desde cuándo no responde
@@ -239,8 +241,13 @@ class Motor:
             "atrasados": [nombre for nombre, al_dia in copias if not al_dia] if copias else None,  # celulares sin los últimos cambios
             "consejo": decir(recomienda[0], **recomienda[1]) if recomienda else None,
             "avisos": [{"id": r["id"], "momento": r["momento"], "texto": self.frase(r)} for r in self.db.execute(
-                "SELECT * FROM historial WHERE tipo = 'aviso' AND momento > ? ORDER BY id", (ahora - 86400,))],
+                "SELECT * FROM historial WHERE tipo = 'aviso' AND NOT visto AND momento > ? ORDER BY id", (ahora - 86400,))],
         }
+
+    def cerrar_aviso(self, id):
+        """La persona lo cerró, y con él los de antes: no salen de nuevo en el PC ni en los celulares. En el historial quedan."""
+        self.db.execute("UPDATE historial SET visto = 1 WHERE tipo = 'aviso' AND id <= ?", (int(id),))
+        return {}
 
     def copia(self, autos=None):
         """El sello de la lista de horarios: así se sabe qué celulares la tienen guardada."""
@@ -375,6 +382,7 @@ class Motor:
 RUTAS = {
     ("GET", "/estado"): Motor.resumen,
     ("GET", "/historial"): Motor.ultimos,
+    ("POST", "/visto"): Motor.cerrar_aviso,
     ("POST", "/orden"): Motor.orden,
     ("POST", "/programar"): Motor.programar,
     ("POST", "/activar"): Motor.activar,
@@ -441,7 +449,7 @@ class Pedido(BaseHTTPRequestHandler):
 
 class PedidoCelular(Pedido):
     """Un pedido que llega por la red de la casa: solo de un celular vinculado, y solo para usar el aire."""
-    rutas = VINCULAR | SIN_PC | {r: RUTAS[r] for r in RUTAS if r[1] in ("/estado", "/historial", "/orden", "/programar", "/activar", "/borrar")}
+    rutas = VINCULAR | SIN_PC | {r: RUTAS[r] for r in RUTAS if r[1] in ("/estado", "/historial", "/visto", "/orden", "/programar", "/activar", "/borrar")}
     protocol_version = "HTTP/1.1"  # deja la conexión abierta: rehacer la cifrada en cada pedido la haría lenta
     disable_nagle_algorithm = True
 

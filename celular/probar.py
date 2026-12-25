@@ -193,7 +193,8 @@ def con_pc():
     adb("shell", "input keyevent 4")
 
     simular("15 2"), esperar("una falla del aire se avisa", lambda: any("marca una falla" in n for n in mirar()))
-    tocar("Entendido"), esperar("el aviso se puede quitar", lambda: "Entendido" not in mirar())
+    tocar("Entendido"), esperar("el aviso se puede cerrar", lambda: "Entendido" not in mirar())
+    esperar("y queda cerrado también en el PC", lambda: not pedir("/estado")["avisos"])
     simular("responde false"), esperar("se nota si el aire no responde", lambda: "El aire no responde" in mirar(), 30)
     simular("responde true"), esperar("y cuando vuelve", lambda: "Encendido en frío" in mirar(), 20)
     tocar("Nada programado", "Agregar"), lugar("Guardar")
