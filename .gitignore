@@ -1,0 +1,27 @@
+# Datos de la casa y claves: nunca se suben
+privado/
+referencias/
+CLAUDE.local.md
+aire.json
+.env
+.env.*
+
+# Archivos con claves que genera tinytuya
+devices.json
+tinytuya.json
+tuya-raw.json
+snapshot.json
+
+# Lo que se genera al instalar y al correr
+venv/
+.venv/
+__pycache__/
+*.exe
+*.apk
+*.db
+*.db-journal
+
+# Llaves para firmar la app de Android
+*.keystore
+*.jks
+*.p12

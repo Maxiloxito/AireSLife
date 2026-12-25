@@ -1,0 +1,10 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="8dp" android:paddingEnd="8dp">
+  <LinearLayout android:id="@+id/cambiar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="76dp" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="80dp" android:background="@drawable/boton" android:clickable="true" android:focusable="true">
+    <TextView android:id="@+id/hora" style="@style/Texto" android:layout_width="wrap_content" android:layout_marginEnd="18dp" android:fontFamily="sans-serif-light" android:textSize="34sp"/>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+      <TextView android:id="@+id/que" style="@style/Texto"/>
+      <TextView android:id="@+id/dias" style="@style/Nota" android:layout_marginTop="2dp"/>
+    </LinearLayout>
+  </LinearLayout>
+  <Switch android:id="@+id/activar" style="@style/Interruptor" android:layout_gravity="end|center_vertical" android:layout_marginEnd="16dp"/>
+</FrameLayout>

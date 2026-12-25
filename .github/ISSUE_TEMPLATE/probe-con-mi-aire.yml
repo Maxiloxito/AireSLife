@@ -1,0 +1,42 @@
+name: Probé la app con mi aire / I tried it with my AC
+description: Cuéntanos cómo te fue, aunque no haya funcionado. / Tell us how it went, even if it didn't work.
+title: "Mi aire / My AC: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por probarla! **No pegues tu clave, tu ID ni tu archivo `aire.json`:** con ellos se puede controlar tu aire.
+
+        Thank you for trying it! **Don't paste your key, your ID or your `aire.json` file:** anyone who has them can control your AC.
+  - type: input
+    id: modelo
+    attributes:
+      label: Marca y modelo del aire / Brand and model of the AC
+      description: Salen en la etiqueta del equipo. / They are on its label.
+      placeholder: Master-G MGAC12PORWF
+    validations:
+      required: true
+  - type: dropdown
+    id: conexion
+    attributes:
+      label: ¿Cómo intentaste conectarlo? / How did you try to connect it?
+      options:
+        - Con el código QR / With the QR code
+        - Con la clave escrita a mano / Typing the key by hand
+    validations:
+      required: true
+  - type: dropdown
+    id: resultado
+    attributes:
+      label: ¿Cómo te fue? / How did it go?
+      options:
+        - Funciona todo lo que probé / Everything I tried works
+        - Se conecta, pero algo falla / It connects, but something fails
+        - No se conecta / It doesn't connect
+    validations:
+      required: true
+  - type: textarea
+    id: detalle
+    attributes:
+      label: ¿Qué viste? / What did you see?
+      description: Qué funciona, qué no y qué mensaje mostró la app. Si agregas una foto, revisa que no tenga datos tuyos. / What works, what doesn't and what message the app showed. If you add a picture, check that it doesn't show your data.

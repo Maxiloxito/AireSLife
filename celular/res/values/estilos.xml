@@ -1,0 +1,108 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <style name="Aire" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/gris</item>
+    <item name="android:windowSplashScreenBackground">@color/gris</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+    <item name="android:enforceNavigationBarContrast">false</item>
+    <item name="android:textColorPrimary">@color/tinta</item>
+    <item name="android:colorAccent">@color/tinta</item>
+    <item name="android:colorControlNormal">@color/tinta</item>
+  </style>
+
+  <style name="Texto">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textSize">17sp</item>
+    <item name="android:textColor">@color/tinta</item>
+  </style>
+  <style name="Nota" parent="Texto">
+    <item name="android:textSize">15sp</item>
+    <item name="android:textColor">@color/suave</item>
+  </style>
+  <style name="Titular" parent="Texto">
+    <item name="android:textSize">24sp</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+  </style>
+  <style name="Mensaje" parent="Texto">
+    <item name="android:textSize">15sp</item>
+    <item name="android:textColor">@color/ambar</item>
+    <item name="android:gravity">center_horizontal</item>
+    <item name="android:accessibilityLiveRegion">polite</item>
+  </style>
+
+  <style name="Boton" parent="@android:style/Widget.Material.Button.Borderless">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:background">@drawable/boton</item>
+    <item name="android:stateListAnimator">@animator/presion</item>
+    <item name="android:minHeight">52dp</item>
+    <item name="android:paddingStart">16dp</item>
+    <item name="android:paddingEnd">16dp</item>
+    <item name="android:textAllCaps">false</item>
+    <item name="android:textSize">17sp</item>
+    <item name="android:fontFamily">sans-serif</item>
+    <item name="android:textColor">@color/tinta</item>
+    <item name="android:drawablePadding">10dp</item>
+  </style>
+  <style name="Lleno" parent="Boton">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:background">@drawable/lleno</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="android:minHeight">56dp</item>
+  </style>
+  <style name="Redondo">
+    <item name="android:layout_width">56dp</item>
+    <item name="android:layout_height">56dp</item>
+    <item name="android:background">@drawable/redondo</item>
+    <item name="android:stateListAnimator">@animator/presion</item>
+    <item name="android:scaleType">center</item>
+  </style>
+
+  <style name="Opcion">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_height">match_parent</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:button">@null</item>
+    <item name="android:background">@null</item>
+    <item name="android:gravity">center</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:autoSizeTextType">uniform</item> <!-- con letra grande se achica lo justo para no cortarse -->
+    <item name="android:autoSizeMinTextSize">10sp</item>
+    <item name="android:autoSizeMaxTextSize">16sp</item>
+    <item name="android:textColor">@color/opcion</item>
+    <item name="android:drawableTint">@color/opcion</item>
+    <item name="android:drawablePadding">6dp</item>
+  </style>
+  <style name="Modo" parent="Opcion">
+    <item name="android:paddingTop">13dp</item>
+    <item name="android:paddingBottom">11dp</item>
+    <item name="android:autoSizeMaxTextSize">15sp</item>
+  </style>
+  <style name="Interruptor">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">48dp</item>
+    <item name="android:track">@drawable/pista</item>
+    <item name="android:thumb">@drawable/perilla</item>
+    <item name="android:switchMinWidth">48dp</item>
+    <item name="android:background">@null</item>
+  </style>
+  <style name="Rueda"> <!-- un tema y no un estilo: es la única forma de elegir la letra de las ruedas de la hora -->
+    <item name="android:fontFamily">sans-serif-light</item>
+    <item name="android:textSize">56dp</item>
+    <item name="android:colorControlNormal">@android:color/transparent</item>
+  </style>
+  <style name="Dia">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_height">48dp</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:background">@drawable/dia</item>
+    <item name="android:stateListAnimator">@animator/presion</item>
+    <item name="android:gravity">center</item>
+    <item name="android:padding">0dp</item>
+    <item name="android:minWidth">0dp</item>
+    <item name="android:textAllCaps">false</item>
+    <item name="android:textSize">16sp</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+  </style>
+</resources>

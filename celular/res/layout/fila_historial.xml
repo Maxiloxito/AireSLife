@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:paddingBottom="10dp">
+  <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="68dp" android:orientation="vertical">
+    <TextView android:id="@+id/hora" style="@style/Texto"/>
+    <TextView android:id="@+id/dia" style="@style/Nota"/>
+  </LinearLayout>
+  <TextView android:id="@+id/texto" style="@style/Texto" android:layout_width="0dp" android:layout_weight="1" android:lineSpacingExtra="2dp"/>
+</LinearLayout>

@@ -1,0 +1,49 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/formulario" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone" android:accessibilityPaneTitle="@string/horario">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp" android:gravity="center_vertical" android:padding="8dp">
+    <ImageButton style="@style/Redondo" android:tag="volver" android:src="@drawable/icono_volver" android:contentDescription="@string/volver"/>
+    <TextView android:id="@+id/titulo_formulario" style="@style/Titular" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text=""/>
+    <Button android:id="@+id/borrar" style="@style/Boton" android:text="@string/borrar"/>
+  </LinearLayout>
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingBottom="8dp">
+      <aire.Opciones android:id="@+id/accion" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="4dp" android:contentDescription="@string/que_hacer">
+        <RadioButton style="@style/Opcion" android:tag="apagar" android:text="@string/boton_apagar"/>
+        <RadioButton style="@style/Opcion" android:tag="encender" android:text="@string/boton_encender"/>
+        <RadioButton style="@style/Opcion" android:tag="poner" android:text="@string/temperatura"/>
+      </aire.Opciones>
+      <LinearLayout android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="3" android:gravity="center">
+        <NumberPicker android:id="@+id/hora_programada" android:theme="@style/Rueda" android:layout_width="112dp" android:layout_height="@dimen/ruedas" android:contentDescription="@string/hora"/>
+        <TextView style="@style/Texto" android:fontFamily="sans-serif-light" android:textSize="56dp" android:paddingBottom="8dp" android:text=":" android:importantForAccessibility="no"/>
+        <NumberPicker android:id="@+id/minuto_programado" android:theme="@style/Rueda" android:layout_width="112dp" android:layout_height="@dimen/ruedas" android:contentDescription="@string/minutos"/>
+      </LinearLayout>
+      <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2" android:minHeight="114dp">
+        <TextView android:id="@+id/nota_apagar" style="@style/Nota" android:layout_width="match_parent" android:layout_gravity="center" android:gravity="center" android:lineSpacingExtra="3dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="@string/nota_apagar"/>
+        <LinearLayout android:id="@+id/como_quedar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:orientation="vertical" android:gravity="center_horizontal">
+          <aire.Opciones android:id="@+id/modo_programado" android:layout_width="match_parent" android:layout_height="48dp" android:contentDescription="@string/modo_programado">
+            <RadioButton style="@style/Opcion" android:tag="cool" android:text="@string/frio"/>
+            <RadioButton style="@style/Opcion" android:tag="heat" android:text="@string/calor"/>
+            <RadioButton style="@style/Opcion" android:tag="dry" android:text="@string/seco"/>
+            <RadioButton style="@style/Opcion" android:tag="fan" android:text="@string/ventilar"/>
+          </aire.Opciones>
+          <LinearLayout android:id="@+id/grados_programados" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center_vertical">
+            <ImageButton android:id="@+id/grados_menos" style="@style/Redondo" android:src="@drawable/icono_menos" android:contentDescription="@string/grado_menos"/>
+            <TextView android:id="@+id/grados" style="@style/Texto" android:layout_width="96dp" android:gravity="center" android:fontFamily="sans-serif-light" android:textSize="40dp" android:accessibilityLiveRegion="polite"/>
+            <ImageButton android:id="@+id/grados_mas" style="@style/Redondo" android:src="@drawable/icono_mas" android:contentDescription="@string/grado_mas"/>
+          </LinearLayout>
+        </LinearLayout>
+      </FrameLayout>
+      <LinearLayout android:id="@+id/dias_programados" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+        <ToggleButton style="@style/Dia" android:textOn="@string/l" android:textOff="@string/l" android:contentDescription="@string/lunes"/>
+        <ToggleButton style="@style/Dia" android:textOn="@string/ma" android:textOff="@string/ma" android:contentDescription="@string/martes"/>
+        <ToggleButton style="@style/Dia" android:textOn="@string/mi" android:textOff="@string/mi" android:contentDescription="@string/miercoles"/>
+        <ToggleButton style="@style/Dia" android:textOn="@string/j" android:textOff="@string/j" android:contentDescription="@string/jueves"/>
+        <ToggleButton style="@style/Dia" android:textOn="@string/v" android:textOff="@string/v" android:contentDescription="@string/viernes"/>
+        <ToggleButton style="@style/Dia" android:textOn="@string/s" android:textOff="@string/s" android:contentDescription="@string/sabado"/>
+        <ToggleButton style="@style/Dia" android:textOn="@string/d" android:textOff="@string/d" android:contentDescription="@string/domingo"/>
+      </LinearLayout>
+      <TextView android:id="@+id/nota_dias" style="@style/Nota" android:layout_marginTop="8dp"/>
+    </LinearLayout>
+  </ScrollView>
+  <TextView android:id="@+id/error_formulario" style="@style/Mensaje" android:layout_width="match_parent" android:layout_marginStart="24dp" android:layout_marginEnd="24dp" android:layout_marginTop="12dp"/>
+  <Button android:id="@+id/guardar" style="@style/Lleno" android:layout_marginStart="20dp" android:layout_marginEnd="20dp" android:layout_marginTop="12dp" android:layout_marginBottom="16dp" android:text="@string/guardar"/>
+</LinearLayout>

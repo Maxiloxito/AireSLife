@@ -1,0 +1,8 @@
+<!-- Todas las páginas, una encima de otra. El fondo lleva el color de la temperatura de la habitación -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/raiz" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/gris">
+  <include layout="@layout/principal"/>
+  <include layout="@layout/horarios"/>
+  <include layout="@layout/formulario"/>
+  <include layout="@layout/historial"/>
+  <include layout="@layout/vincular"/>
+</FrameLayout>

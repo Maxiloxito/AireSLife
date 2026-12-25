@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/vincular" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone" android:accessibilityPaneTitle="@string/vincular" android:keepScreenOn="true" android:paddingStart="24dp" android:paddingEnd="24dp">
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="bottom" android:paddingTop="32dp">
+      <TextView style="@style/Titular" android:text="@string/vincular_titulo"/>
+      <TextView style="@style/Texto" android:layout_marginTop="12dp" android:lineSpacingExtra="5dp" android:text="@string/vincular_explica"/>
+      <TextView style="@style/Texto" android:layout_marginTop="16dp" android:lineSpacingExtra="5dp" android:text="@string/vincular_pasos"/>
+    </LinearLayout>
+  </ScrollView>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+    <TextView android:id="@+id/numero" style="@style/Texto" android:fontFamily="sans-serif-light" android:textSize="64dp" android:accessibilityLiveRegion="polite"/>
+    <TextView android:id="@+id/buscando" style="@style/Texto" android:text="@string/buscando_pc" android:gravity="center" android:lineSpacingExtra="4dp" android:accessibilityLiveRegion="polite"/>
+    <Button android:id="@+id/es_el_mismo" style="@style/Lleno" android:layout_marginTop="24dp" android:textColor="@color/gris" android:text="@string/es_el_mismo" android:visibility="gone"/>
+  </LinearLayout>
+</LinearLayout>

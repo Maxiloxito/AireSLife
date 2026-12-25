@@ -1,0 +1,16 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/horarios" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone" android:accessibilityPaneTitle="@string/horarios">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp" android:gravity="center_vertical" android:padding="8dp">
+    <ImageButton style="@style/Redondo" android:tag="volver" android:src="@drawable/icono_volver" android:contentDescription="@string/volver"/>
+    <TextView  style="@style/Titular" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="@string/horarios"/>
+    <Button android:id="@+id/agregar" style="@style/Boton" android:drawableStart="@drawable/icono_mas" android:text="@string/agregar"/>
+  </LinearLayout>
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+      <TextView android:id="@+id/sin_horarios" style="@style/Texto" android:layout_margin="24dp" android:lineSpacingExtra="4dp" android:text="@string/sin_horarios"/>
+      <LinearLayout android:id="@+id/lista_horarios" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+    </LinearLayout>
+  </ScrollView>
+  <TextView android:id="@+id/consejo" style="@style/Nota" android:layout_marginStart="24dp" android:layout_marginEnd="24dp" android:layout_marginTop="16dp" android:textColor="@color/ambar" android:lineSpacingExtra="3dp" android:accessibilityLiveRegion="polite" android:visibility="gone"/>
+  <TextView android:id="@+id/nota_horarios" style="@style/Nota" android:layout_marginStart="24dp" android:layout_marginEnd="24dp" android:layout_marginTop="16dp" android:layout_marginBottom="24dp" android:lineSpacingExtra="3dp"/>
+  <Button android:id="@+id/otro_pc" style="@style/Boton" android:layout_marginStart="8dp" android:layout_marginBottom="8dp" android:text="@string/otro_pc" android:visibility="gone"/>
+</LinearLayout>

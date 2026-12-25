@@ -1,0 +1,5 @@
+<!-- Los que ofrece Android en los ajustes de la app. Si el celular está en otro idioma, sale en inglés -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+  <locale android:name="es"/>
+  <locale android:name="en"/>
+</locale-config>

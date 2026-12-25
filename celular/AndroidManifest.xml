@@ -1,0 +1,37 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.maxiloxito.aire" android:versionCode="1" android:versionName="1.0">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/> <!-- al subir a 37 hay que pedir además ACCESS_LOCAL_NETWORK, o no podrá hablar con el PC -->
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/> <!-- para saber si está en un Wi-Fi -->
+
+  <!-- Lo que sigue es para cumplir los horarios cuando el PC no está -->
+  <uses-permission android:name="android.permission.USE_EXACT_ALARM"/> <!-- despertar justo a la hora -->
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32"/> <!-- lo mismo, en Android 12 -->
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/> <!-- al reiniciar, Android borra las alarmas -->
+  <uses-permission android:name="android.permission.WAKE_LOCK"/> <!-- no volver a dormirse antes de terminar -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"/>
+  <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/> <!-- no se usa, pero Android lo exige para el servicio que habla con un aparato -->
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/> <!-- avisar si algo no se cumplió -->
+
+  <application android:label="@string/app" android:icon="@mipmap/icono" android:theme="@style/Aire" android:localeConfig="@xml/idiomas"
+      android:allowBackup="false" android:enableOnBackInvokedCallback="true">
+    <activity android:name="aire.Principal" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait"
+        android:windowSoftInputMode="adjustResize"
+        android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|keyboard|keyboardHidden|navigation">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <receiver android:name="aire.Despertador" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED"/>
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+        <action android:name="android.intent.action.TIME_SET"/>
+        <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+      </intent-filter>
+    </receiver>
+    <service android:name="aire.Despertador$Trabajo" android:exported="false" android:foregroundServiceType="connectedDevice"/>
+  </application>
+</manifest>

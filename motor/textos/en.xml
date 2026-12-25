@@ -1,0 +1,95 @@
+<resources>
+  <string name="encender">turn on</string>
+  <string name="apagar">turn off</string>
+  <string name="encendido">on</string>
+  <string name="apagado">off</string>
+  <string name="modo_cool">in cool mode</string>
+  <string name="modo_heat">in heat mode</string>
+  <string name="modo_dry">in dry mode</string>
+  <string name="modo_fan">in fan mode</string>
+  <string name="modo_auto">in auto mode</string>
+  <string name="deseada">at {n} °C</string>
+  <string name="ventilador_low">with low fan</string>
+  <string name="ventilador_high">with high fan</string>
+  <string name="dormir_true">with sleep on</string>
+  <string name="dormir_false">with sleep off</string>
+  <string name="poner_modo_cool">set to cool mode</string>
+  <string name="poner_modo_heat">set to heat mode</string>
+  <string name="poner_modo_dry">set to dry mode</string>
+  <string name="poner_modo_fan">set to fan mode</string>
+  <string name="poner_deseada">set to {n} °C</string>
+  <string name="poner_ventilador_low">set the fan to low</string>
+  <string name="poner_ventilador_high">set the fan to high</string>
+  <string name="poner_dormir_true">turn sleep on</string>
+  <string name="poner_dormir_false">turn sleep off</string>
+
+  <string name="hoy">today at {hora}</string>
+  <string name="manana">tomorrow at {hora}</string>
+  <string name="otro_dia">{dia} {m}/{d} at {hora}</string>
+  <string name="dias">Mon,Tue,Wed,Thu,Fri,Sat,Sun</string>
+
+  <string name="en_curso">{Que}: in progress.</string>
+  <string name="cumplido">{Que}: done at {hora}.</string>
+  <string name="cumplido_tarde">{Que}: done at {hora}, on attempt {intentos}.</string>
+  <string name="ya_estaba">{Que}: it was already so at {hora}.</string>
+  <string name="no_cumplido">{Que}: NOT done: {motivo}.</string>
+  <string name="le_tocaba">{Que}: the PC was not running. It was up to your phone.</string>
+  <string name="cancelado_cambio">{Que}: canceled, you changed the schedule.</string>
+  <string name="cancelado_pausa">{Que}: canceled, you paused the schedule.</string>
+  <string name="cancelado_borrado">{Que}: canceled, you deleted the schedule.</string>
+  <string name="por_celular">Your phone did it.</string>
+  <string name="no_obedecio">the AC did not obey in {intentos} attempts</string>
+  <string name="motor_detenido">the Aire service was not running at that time</string>
+  <string name="celular_apagado">the phone was off at that time</string>
+  <string name="no_lo_encontro">the phone could not find the AC</string>
+
+  <string name="esta_encendido">The AC is on.</string>
+  <string name="esta_apagado">The AC is off.</string>
+  <string name="no_responde">The AC is not responding.</string>
+  <string name="aviso_previo">The AC is not responding, and it has to {que} at {hora}. Check that it is plugged in and on Wi-Fi.</string>
+  <string name="aviso_previo_celular">The phone cannot find the AC, which has to {que} at {hora}. The phone must be on your home Wi-Fi, and the AC plugged in.</string>
+  <string name="aviso_demora">I have not been able to {que}, scheduled for {para}. {como} I will keep trying until {hasta}.</string>
+  <string name="aviso_fracaso">Could not {que}, scheduled for {para}: {motivo}. {como}</string>
+  <string name="aviso_resuelto">Solved at {hora}: {que}.</string>
+  <string name="aviso_falla">The AC reports a fault. Look at its display and check the water.</string>
+  <string name="error_interno">Internal error in the Aire service: {error} in {archivo}, line {linea}.</string>
+
+  <string name="descansa_poco">At {hora} it turns on again after resting less than 10 minutes. Space them out: starting too often wears out the compressor.</string>
+  <string name="anda_poco">At {hora} it turns off after running less than 10 minutes. Give it longer: starting too often wears out the compressor.</string>
+  <string name="enciende_mucho">It turns on {veces} times in one day. With that many, it usually works better to leave it on: the AC keeps the temperature by itself.</string>
+
+  <string name="orden_si">The AC is now {quedo}, as you asked.</string>
+  <string name="orden_no">The AC did NOT confirm your order: {que}.</string>
+  <string name="cambio_ajeno">{como} Aire did not ask for it: it was the remote, a button or another app.</string>
+  <string name="motor_empezo">The Aire service started.</string>
+  <string name="motor_detuvo">The Aire service stopped.</string>
+  <string name="conectaste">You connected an AC.</string>
+  <string name="vinculaste">You linked a phone: {nombre}.</string>
+  <string name="quitaste">You removed a phone: {nombre}.</string>
+
+  <string name="falta_aire">Your AC is not connected yet. Open the Aire app and follow the steps.</string>
+  <string name="falta_que">Say what to do.</string>
+  <string name="no_acepta">The AC does not accept {nombre} = {valor}.</string>
+  <string name="apagar_solo">Turning off goes alone, without other settings.</string>
+  <string name="fan_sin_grados">In fan mode the AC does not use temperature or sleep.</string>
+  <string name="solo_bajo">With sleep on or in dry mode, the AC keeps the fan on low.</string>
+  <string name="dias_malos">Days go from 0 (Monday) to 6 (Sunday).</string>
+  <string name="hora_mala">Write the time like 01:00 or 23:30.</string>
+  <string name="sin_horario">There is no schedule {id}.</string>
+  <string name="clave_corta">The local key has 16 characters. Check that it is complete.</string>
+  <string name="no_encontre">I could not find the AC on your network. Check that it is plugged in and that this PC uses the same router.</string>
+  <string name="revisa_clave">Check the ID and the key as well.</string>
+  <string name="otro_modelo">I found your AC, but the app does not know this model yet.</string>
+  <string name="no_permitido">Request not allowed.</string>
+  <string name="no_existe">That does not exist.</string>
+  <string name="no_aceptado">The PC did not accept this phone.</string>
+  <string name="puerta_ocupada">Another program is using the port for phones. Restart the PC and try again.</string>
+  <string name="ya_no_espera">That phone is no longer waiting.</string>
+  <string name="abre_en_el_pc">I found your PC. In the Aire app on the PC, open Settings and choose “Use from your phone”.</string>
+  <string name="pc_ocupado">Your PC is linking another phone. Wait a few seconds.</string>
+  <string name="ya_mostrado">That number was already shown.</string>
+  <string name="tuya_falla">I could not reach Tuya ({error}). Check the internet and ask for another QR code.</string>
+  <string name="falta_codigo">Enter your SmartLife user code.</string>
+  <string name="codigo_malo">SmartLife does not recognize that code. Type it exactly, with its upper and lower case letters.</string>
+  <string name="sin_qr">Tuya did not provide the QR code ({codigo}). You can connect the AC with its local key.</string>
+</resources>

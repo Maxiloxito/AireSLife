@@ -1,0 +1,103 @@
+<!-- Lo que dicen el motor y el celular. En cada idioma van los mismos nombres. Es el formato de Android, que no acepta comillas rectas ni apóstrofos: compilar.ps1 los copia a la app -->
+<resources>
+  <!-- Lo que se le pide al aire, y cómo queda. Sin encender ni apagar, lo primero va con «poner_» -->
+  <string name="encender">encender</string>
+  <string name="apagar">apagar</string>
+  <string name="encendido">encendido</string>
+  <string name="apagado">apagado</string>
+  <string name="modo_cool">en frío</string>
+  <string name="modo_heat">en calor</string>
+  <string name="modo_dry">en seco</string>
+  <string name="modo_fan">en ventilación</string>
+  <string name="modo_auto">en automático</string>
+  <string name="deseada">a {n} °C</string>
+  <string name="ventilador_low">con ventilador bajo</string>
+  <string name="ventilador_high">con ventilador alto</string>
+  <string name="dormir_true">con dormir</string>
+  <string name="dormir_false">sin dormir</string>
+  <string name="poner_modo_cool">poner en frío</string>
+  <string name="poner_modo_heat">poner en calor</string>
+  <string name="poner_modo_dry">poner en seco</string>
+  <string name="poner_modo_fan">poner en ventilación</string>
+  <string name="poner_deseada">poner a {n} °C</string>
+  <string name="poner_ventilador_low">poner el ventilador en bajo</string>
+  <string name="poner_ventilador_high">poner el ventilador en alto</string>
+  <string name="poner_dormir_true">activar dormir</string>
+  <string name="poner_dormir_false">quitar dormir</string>
+
+  <!-- Cuándo -->
+  <string name="hoy">hoy a las {hora}</string>
+  <string name="manana">mañana a las {hora}</string>
+  <string name="otro_dia">{dia} {d}-{m} a las {hora}</string>
+  <string name="dias">lun,mar,mié,jue,vie,sáb,dom</string>
+
+  <!-- Cómo le fue a un horario -->
+  <string name="en_curso">{Que}: en curso.</string>
+  <string name="cumplido">{Que}: cumplido a las {hora}.</string>
+  <string name="cumplido_tarde">{Que}: cumplido a las {hora}, al intento {intentos}.</string>
+  <string name="ya_estaba">{Que}: ya estaba así a las {hora}.</string>
+  <string name="no_cumplido">{Que}: NO se cumplió: {motivo}.</string>
+  <string name="le_tocaba">{Que}: el PC no estaba funcionando. Le tocaba a tu celular.</string>
+  <string name="cancelado_cambio">{Que}: cancelado, cambiaste el horario.</string>
+  <string name="cancelado_pausa">{Que}: cancelado, pausaste el horario.</string>
+  <string name="cancelado_borrado">{Que}: cancelado, borraste el horario.</string>
+  <string name="por_celular">Lo hizo tu celular.</string>
+  <string name="no_obedecio">el aire no obedeció en {intentos} intentos</string>
+  <string name="motor_detenido">a esa hora el motor no estaba funcionando</string>
+  <string name="celular_apagado">a esa hora el celular estaba apagado</string>
+  <string name="no_lo_encontro">el celular no encontró el aire</string>
+
+  <!-- Avisos -->
+  <string name="esta_encendido">El aire está encendido.</string>
+  <string name="esta_apagado">El aire está apagado.</string>
+  <string name="no_responde">El aire no responde.</string>
+  <string name="aviso_previo">El aire no responde y toca {que} a las {hora}. Revisa que esté enchufado y con Wi-Fi.</string>
+  <string name="aviso_previo_celular">El celular no encuentra el aire y toca {que} a las {hora}. Tiene que estar en el Wi-Fi de tu casa, y el aire, enchufado.</string>
+  <string name="aviso_demora">No he podido {que}, programado para {para}. {como} Sigo intentando hasta las {hasta}.</string>
+  <string name="aviso_fracaso">No se pudo {que}, programado para {para}: {motivo}. {como}</string>
+  <string name="aviso_resuelto">Resuelto: a las {hora} sí se pudo {que}.</string>
+  <string name="aviso_falla">El aire marca una falla. Mira su pantalla y revisa el agua.</string>
+  <string name="error_interno">Error interno del motor: {error} en {archivo}, línea {linea}.</string>
+
+  <!-- Consejos, si los horarios lo hacen partir muy seguido. Los números están en horario.py -->
+  <string name="descansa_poco">A las {hora} vuelve a encenderse sin descansar ni 10 minutos. Sepáralos más: partir muy seguido gasta el compresor.</string>
+  <string name="anda_poco">A las {hora} se apaga sin alcanzar a andar 10 minutos. Dale más tiempo: partir muy seguido gasta el compresor.</string>
+  <string name="enciende_mucho">Se enciende {veces} veces en un día. Con tantos turnos suele andar mejor dejarlo encendido: el aire regula solo la temperatura.</string>
+
+  <!-- Órdenes y otros hechos -->
+  <string name="orden_si">El aire quedó {quedo}, por orden tuya.</string>
+  <string name="orden_no">El aire NO confirmó tu orden: {que}.</string>
+  <string name="cambio_ajeno">{como} El motor no lo pidió: fue el control remoto, un botón u otra app.</string>
+  <string name="motor_empezo">El motor empezó a funcionar.</string>
+  <string name="motor_detuvo">El motor se detuvo.</string>
+  <string name="conectaste">Conectaste un aire.</string>
+  <string name="vinculaste">Vinculaste un celular: {nombre}.</string>
+  <string name="quitaste">Quitaste un celular: {nombre}.</string>
+
+  <!-- Lo que no se puede -->
+  <string name="falta_aire">Falta conectar tu aire. Abre la app Aire y sigue los pasos.</string>
+  <string name="falta_que">Falta decir qué hacer.</string>
+  <string name="no_acepta">El aire no acepta {nombre} = {valor}.</string>
+  <string name="apagar_solo">Apagar va solo, sin otros ajustes.</string>
+  <string name="fan_sin_grados">En ventilación el aire no usa temperatura ni dormir.</string>
+  <string name="solo_bajo">Con dormir o en seco, el aire deja el ventilador en bajo.</string>
+  <string name="dias_malos">Los días van de 0 (lunes) a 6 (domingo).</string>
+  <string name="hora_mala">La hora se escribe como 01:00 o 23:30.</string>
+  <string name="sin_horario">No hay un horario {id}.</string>
+  <string name="clave_corta">La clave local tiene 16 caracteres. Revisa que esté completa.</string>
+  <string name="no_encontre">No encontré el aire en tu red. Revisa que esté enchufado y que este PC use el mismo router.</string>
+  <string name="revisa_clave">Revisa también el ID y la clave.</string>
+  <string name="otro_modelo">Encontré tu aire, pero es de un modelo que la app todavía no conoce.</string>
+  <string name="no_permitido">Pedido no permitido.</string>
+  <string name="no_existe">Eso no existe.</string>
+  <string name="no_aceptado">El PC no aceptó este celular.</string>
+  <string name="puerta_ocupada">Otro programa está usando la puerta de los celulares. Reinicia el PC y vuelve a intentarlo.</string>
+  <string name="ya_no_espera">Ese celular ya no está esperando.</string>
+  <string name="abre_en_el_pc">Encontré tu PC. En la app Aire del PC, entra a Ajustes y elige «Usar desde el celular».</string>
+  <string name="pc_ocupado">Tu PC está vinculando otro celular. Espera unos segundos.</string>
+  <string name="ya_mostrado">Ese número ya se mostró.</string>
+  <string name="tuya_falla">No pude hablar con Tuya ({error}). Revisa internet y pide otro código QR.</string>
+  <string name="falta_codigo">Escribe tu código de usuario de SmartLife.</string>
+  <string name="codigo_malo">SmartLife no reconoce ese código. Escríbelo tal cual, con sus mayúsculas y minúsculas.</string>
+  <string name="sin_qr">Tuya no entregó el código QR ({codigo}). Puedes conectar el aire con su clave local.</string>
+</resources>

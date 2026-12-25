@@ -1,0 +1,5 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android" android:exitFadeDuration="160">
+  <item android:state_focused="true"><shape android:shape="oval"><solid android:color="@color/roce"/><stroke android:width="2dp" android:color="@color/tinta"/></shape></item>
+  <item android:state_pressed="true"><shape android:shape="oval"><solid android:color="@color/velo"/></shape></item>
+  <item><shape android:shape="oval"><solid android:color="@color/roce"/></shape></item>
+</selector>

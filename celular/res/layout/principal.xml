@@ -1,0 +1,56 @@
+<!-- Arriba lo que se mira y abajo lo que se toca, para usarla con una mano -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/principal" android:layout_width="match_parent" android:layout_height="match_parent" android:accessibilityPaneTitle="@string/app">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+      <aire.Escala android:id="@+id/escala" android:layout_width="match_parent" android:layout_height="match_parent" android:min="16" android:max="31"/>
+      <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="end|bottom" android:layout_marginEnd="28dp" android:layout_marginBottom="28dp" android:orientation="vertical">
+        <ImageButton android:id="@+id/mas" style="@style/Redondo" android:background="@drawable/redondo_tenue" android:src="@drawable/icono_mas" android:contentDescription="@string/subir"/>
+        <ImageButton android:id="@+id/menos" style="@style/Redondo" android:background="@drawable/redondo_tenue" android:src="@drawable/icono_menos" android:contentDescription="@string/bajar" android:layout_marginTop="12dp"/>
+      </LinearLayout>
+      <Button android:id="@+id/vincular_de_nuevo" style="@style/Boton" android:layout_gravity="center" android:background="@drawable/tenue" android:text="@string/vincular_de_nuevo" android:visibility="gone"/>
+    </FrameLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="80dp" android:gravity="center_vertical" android:paddingStart="24dp" android:paddingEnd="24dp">
+      <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="16dp" android:orientation="vertical">
+        <TextView android:id="@+id/titulo" style="@style/Titular" android:accessibilityLiveRegion="polite"/>
+        <TextView android:id="@+id/detalle" style="@style/Nota" android:layout_marginTop="4dp"/>
+      </LinearLayout>
+      <ImageButton android:id="@+id/encender" style="@style/Redondo" android:layout_width="64dp" android:layout_height="64dp" android:background="@drawable/encendedor" android:src="@drawable/icono_encender" android:contentDescription="@string/boton_encender"/>
+    </LinearLayout>
+
+    <aire.Opciones android:id="@+id/modo" android:layout_width="match_parent" android:layout_height="82dp" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginTop="12dp" android:contentDescription="@string/modo">
+      <RadioButton style="@style/Modo" android:tag="cool" android:text="@string/frio" android:drawableTop="@drawable/icono_frio"/>
+      <RadioButton style="@style/Modo" android:tag="heat" android:text="@string/calor" android:drawableTop="@drawable/icono_calor"/>
+      <RadioButton style="@style/Modo" android:tag="dry" android:text="@string/seco" android:drawableTop="@drawable/icono_seco"/>
+      <RadioButton style="@style/Modo" android:tag="fan" android:text="@string/ventilar" android:drawableTop="@drawable/icono_ventilar"/>
+    </aire.Opciones>
+
+    <LinearLayout android:id="@+id/extras" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="10dp" android:paddingBottom="14dp">
+      <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView android:id="@+id/palabra_ventilador" style="@style/Texto" android:textSize="16sp" android:text="@string/ventilador"/>
+        <aire.Opciones android:id="@+id/ventilador" android:layout_width="108dp" android:layout_height="44dp" android:layout_marginStart="8dp" android:contentDescription="@string/ventilador">
+          <RadioButton style="@style/Opcion" android:tag="low" android:text="@string/bajo"/>
+          <RadioButton style="@style/Opcion" android:tag="high" android:text="@string/alto"/>
+        </aire.Opciones>
+      </LinearLayout>
+      <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+      <Switch android:id="@+id/dormir" style="@style/Interruptor" android:gravity="center_vertical" android:textColor="@color/tinta" android:textSize="16sp" android:switchPadding="10dp" android:text="@string/dormir"/>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/banda" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="80dp" android:gravity="center_vertical" android:background="@color/fondo" android:paddingStart="8dp" android:paddingEnd="20dp">
+      <LinearLayout android:id="@+id/ir_horarios" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="64dp" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="8dp" android:background="@drawable/boton" android:stateListAnimator="@animator/presion" android:clickable="true" android:focusable="true">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icono_horario" android:layout_marginEnd="16dp"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+          <TextView android:id="@+id/proximo" style="@style/Texto" android:maxLines="1" android:ellipsize="end"/>
+          <TextView android:id="@+id/proximo_cuando" style="@style/Nota" android:layout_marginTop="2dp"/>
+        </LinearLayout>
+      </LinearLayout>
+      <ImageButton android:id="@+id/ir_historial" style="@style/Redondo" android:src="@drawable/icono_historial" android:contentDescription="@string/historial"/>
+    </LinearLayout>
+  </LinearLayout>
+
+  <LinearLayout android:id="@+id/aviso" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:minHeight="88dp" android:gravity="center_vertical" android:background="@color/ambar" android:clickable="true" android:paddingStart="24dp" android:paddingEnd="16dp" android:visibility="gone">
+    <TextView android:id="@+id/texto_aviso" style="@style/Nota" android:layout_width="0dp" android:layout_weight="1" android:textColor="#3A2408" android:paddingTop="16dp" android:paddingBottom="16dp" android:accessibilityLiveRegion="polite"/>
+    <ImageButton android:id="@+id/entendido" style="@style/Redondo" android:src="@drawable/icono_cerrar" android:tint="#3A2408" android:contentDescription="@string/entendido"/>
+  </LinearLayout>
+</FrameLayout>
