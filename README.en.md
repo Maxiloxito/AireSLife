@@ -28,7 +28,7 @@ The problem: SmartLife is slow, its features fall short and you can't rely on it
 
 ![The Android app with the PC off: the panel, the schedules and a new schedule](docs/en/celular.png)
 
-**What still needs testing.** The Android app has been used on a real phone, with and without the PC, and it ran a night's schedules while the PC was asleep. We still have to try it on other phones, test connecting with a real SmartLife account, find out what happens when the internet is down, and measure power use. The details are in the [plan](docs/plan.md).
+**What still needs testing.** The Android app has been used on a real phone, with and without the PC, and it ran a night's schedules while the PC was asleep. We still have to try it on other phones, test connecting with a real SmartLife account, find out what happens when the internet is down, and measure how much power the AC uses. The details are in the [plan](docs/plan.md).
 
 This guide is in English. The documents in `docs/`, the comments in the code and the PowerShell commands are in Spanish.
 
@@ -46,6 +46,21 @@ The **engine** is a program with no window. It keeps the schedules, sends the or
 | The PC is off, asleep or with the lid closed | The phone, if it's at home and has battery | Nobody |
 
 The reasons and the alternatives are in [docs/arquitectura.md](docs/arquitectura.md).
+
+## How much the app uses
+
+Very little. Measured on December 26, 2026 with the real AC, on a Windows 11 laptop and an Android 17 phone:
+
+| | Of the whole processor | Memory |
+|---|---|---|
+| PC, panel closed | 0.04% (0.07% unplugged) | 83 MB |
+| PC, panel open | 0.2% (0.6% unplugged) | 84 MB |
+| Phone, app open | 1.1% | 105 MB |
+| Phone, app closed | 0% | 31 MB, until Android closes it |
+
+On the phone the app doesn't stay running: it wakes up twice per schedule, for a few seconds, and goes back to sleep. In 12 hours of normal use it took 1.8 mAh, 0.05% of what the phone used.
+
+This is what the app uses, not the AC, which doesn't report its power use. The details are in [docs/arquitectura.md](docs/arquitectura.md#10-cuánto-gasta-la-app).
 
 ## Install
 

@@ -104,7 +104,7 @@ Por confirmar con el enchufe real: cada cuántos segundos actualiza los watts y 
 | TypeScript | `tuyapi` 7.7.2 | Está en su código, sin probar | Hasta la versión anterior acumulaba memoria con equipos 3.5 hasta caerse. Habría que pasar de Node 20, que ya no recibe soporte, a Node 24 |
 | Rust | `rustuya` 0.4.7 | Está en su documentación, sin probar | Tiene un año, cambia seguido y es poco usada todavía |
 
-Medido el 24-12-2026 en un PC con Windows 11: leyendo el aire, Python usa 34 MB de memoria y cerca de 1 milésima de segundo de procesador por lectura. Con una lectura cada 5 segundos son unos 19 segundos de procesador al día. Rust usaría menos memoria, pero la cuenta de luz no cambiaría, porque lo que gasta es el equipo que queda encendido.
+Medido el 26-12-2026 en un PC con Windows 11: el motor completo usa a lo más 0,3 % de un núcleo y 26 MB de memoria ([detalle](#10-cuánto-gasta-la-app)). Rust usaría menos memoria, pero la cuenta de luz no cambiaría, porque lo que gasta es el equipo que queda encendido.
 
 Rust tendría sentido si más adelante el motor se muda a un chip pequeño, como un ESP32. `rustuya` está pensada también para eso.
 
@@ -125,7 +125,7 @@ Rust tendría sentido si más adelante el motor se muda a un chip pequeño, como
 - **Nada se muestra como hecho hasta que el aire lo confirma.** Mientras tanto, la marca queda hueca.
 - **Un clic en otra parte cierra el panel,** salvo mientras se conecta un aire o se vincula un celular, para que el QR y el número sigan a la vista. Si la app se abre mientras usas otra ventana, Windows no la deja al frente ni le avisa de ese clic. Por eso, con el panel abierto, la app mira además los botones del mouse 20 veces por segundo.
 - **Windows 11 no deja poner cosas propias en la barra.** Los números son una ventana chica encima, que se esconde con los videos y juegos a pantalla completa. En el PC de prueba empezaría a tapar botones con más de 18 en la barra, contando Inicio y Buscar.
-- Medido el 24-12-2026: usa 0,4 % de un núcleo y 85 MB de memoria con el panel cerrado, y se mueve a unos 60 cuadros por segundo o más.
+- **Se mueve suave y gasta poco:** unos 60 cuadros por segundo o más (medido el 24-12-2026), y con el panel cerrado [casi nada](#10-cuánto-gasta-la-app).
 
 ### 7. Conectar el aire con un código QR
 
@@ -185,6 +185,26 @@ Comprobado el 24-12-2026 en el emulador, con la pantalla apagada y ahorro de bat
 - **Con dos celulares y el PC apagado,** lo que se cambia en uno no llega al otro hasta que vuelva el PC.
 - **Si el PC vuelve antes de 2 horas de un apagado que hizo el celular,** puede repetirlo. Se nota solo si alguien encendió el aire entre medio.
 - **Un celular quitado en el PC** borra la clave la próxima vez que lo encuentra, si es dentro de un mes. Para anularla de inmediato hay que volver a agregar el aire en SmartLife, y conectarlo de nuevo en la app.
+
+### 10. Cuánto gasta la app
+
+Medido el 26-12-2026 con la app, el motor y el aire de verdad, en un notebook con Windows 11 y en un celular con Android 17. No es lo que gasta el aire: para eso hace falta [un enchufe](#4-un-enchufe-que-mide).
+
+| | Procesador, de un núcleo | Memoria en uso |
+|---|---|---|
+| PC enchufado, panel cerrado | App 0,4 %, motor 0,07 % | App 16 MB, motor 6 MB |
+| PC enchufado, panel abierto | App 2,8 %, motor 0,1 % | App 25 MB, motor 6 MB |
+| PC con batería, panel cerrado | App 0,7 %, motor 0,2 % | App 57 MB, motor 26 MB |
+| PC con batería, panel abierto | App 6,5 %, motor 0,3 % | App 58 MB, motor 26 MB |
+| Celular, con la app abierta | 8,6 % | 105 MB |
+| Celular, al salir de la app | 0,1 % | 31 MB |
+
+- **De todo el procesador es mucho menos.** El PC tiene 12 núcleos lógicos y el celular 8: lo más que se vio fue 0,6 % en el PC y 1,1 % en el celular.
+- **Con batería cuesta más,** porque ese PC baja el procesador a la mitad de su velocidad y todo demora más.
+- **La memoria en uso depende de la que falte.** La app reserva unos 115 MB y el motor 30, siempre. Cuando otros programas la necesitan, Windows les deja solo la que están tocando: así estaba el PC al medirlo enchufado.
+- **Abierta, la app del celular pregunta una vez por segundo. Cerrada, nunca.** Android la despierta [10 minutos antes y a la hora](#9-cuando-el-pc-no-está) de cada horario, y trabaja de 3 a 5 segundos.
+- **En la batería casi no se nota.** En 12 horas y 23 minutos sin enchufar, Android le anotó 1,83 de los 3.425 mAh que gastó el celular. De eso, 1,43 fue la pantalla, en el minuto que estuvo abierta. El resto incluye tres despertadas.
+- **Un descuido hacía gastar casi el triple a la app del PC.** La marca que señala el modo y el ventilador se volvía a animar cada segundo, aunque la elección no cambiara. Sin eso, con batería y el panel cerrado, bajó de 1,9 % a 0,7 % de un núcleo.
 
 ## Dónde corre el motor
 

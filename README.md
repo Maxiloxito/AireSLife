@@ -28,7 +28,7 @@ El problema: SmartLife va lenta, sus funciones se quedan cortas y sus automatiza
 
 ![La app de Android con el PC apagado: el panel, los horarios y un horario nuevo](docs/celular.png)
 
-**Lo que falta probar.** La app de Android ya se usó en un celular real, con el PC y sin él, y cumplió los horarios de una noche con el PC suspendido. Falta verla en otros celulares, probar la conexión con una cuenta real de SmartLife, saber qué pasa con internet cortado y medir el consumo. El detalle está en el [plan](docs/plan.md).
+**Lo que falta probar.** La app de Android ya se usó en un celular real, con el PC y sin él, y cumplió los horarios de una noche con el PC suspendido. Falta verla en otros celulares, probar la conexión con una cuenta real de SmartLife, saber qué pasa con internet cortado y medir cuánta luz usa el aire. El detalle está en el [plan](docs/plan.md).
 
 ## Cómo funciona
 
@@ -44,6 +44,21 @@ El **motor** es un programa sin ventana que guarda los horarios, le da las órde
 | El PC está apagado, suspendido o con la tapa cerrada | El celular, si está en la casa y con batería | Nadie |
 
 Las razones y las alternativas están en [docs/arquitectura.md](docs/arquitectura.md).
+
+## Cuánto gasta la app
+
+Muy poco. Medido el 26-12-2026 con el aire de verdad, en un notebook con Windows 11 y en un celular con Android 17:
+
+| | De todo el procesador | Memoria |
+|---|---|---|
+| PC, con el panel cerrado | 0,04 % (0,07 % sin enchufar) | 83 MB |
+| PC, con el panel abierto | 0,2 % (0,6 % sin enchufar) | 84 MB |
+| Celular, con la app abierta | 1,1 % | 105 MB |
+| Celular, con la app cerrada | 0 % | 31 MB, hasta que Android la cierra |
+
+En el celular la app no queda funcionando: despierta dos veces por horario, unos segundos, y se vuelve a dormir. En 12 horas de uso normal gastó 1,8 mAh, el 0,05 % de lo que usó el teléfono.
+
+Esto es lo que gasta la app, no el aire: él no informa cuánta luz usa. El detalle está en [docs/arquitectura.md](docs/arquitectura.md#10-cuánto-gasta-la-app).
 
 ## Instalar
 
