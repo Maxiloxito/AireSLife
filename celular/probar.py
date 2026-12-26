@@ -28,6 +28,8 @@ sys.dont_write_bytecode = True
 import conexion
 
 ADB = Path(os.environ.get("ANDROID_HOME") or Path(os.environ["LOCALAPPDATA"], "Android/Sdk"), "platform-tools/adb.exe")
+# Solo un emulador: con -e, adb también elige un celular conectado por Wi-Fi, y estas pruebas cambian la hora y borran datos.
+EMULADOR = next(iter(re.findall(r"emulator-\d+", subprocess.run([ADB, "devices"], capture_output=True, text=True).stdout)), "emulator-5554")
 APK = next((a for a in sys.argv[1:] if a.endswith(".apk")), Path.home() / "aire-celular/aire-prueba.apk")
 APP = "io.github.maxiloxito.aire.prueba"
 CLAVE = "0123456789abcdef"
@@ -47,7 +49,7 @@ def pedir(ruta, **cuerpo):
 
 
 def adb(*orden):
-    return subprocess.run([ADB, "-e", *orden], capture_output=True, check=True).stdout.decode("utf-8", "replace")
+    return subprocess.run([ADB, "-s", EMULADOR, *orden], capture_output=True, check=True).stdout.decode("utf-8", "replace")
 
 
 def mirar():
