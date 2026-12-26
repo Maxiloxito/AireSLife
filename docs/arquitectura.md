@@ -233,6 +233,28 @@ Lo razonable es partir con un PC y un celular vinculado, y mudar el motor cuando
 | Android pone trabas a las apps de fuera de su tienda | Desde 2027 exigirá de a poco que el autor esté verificado. Sin eso, quien la instale tendrá que activar una opción y esperar un día, una sola vez |
 | Tuya bloquea la conexión con QR | El aire ya conectado sigue igual. Para otro, se escribe la clave a mano ([pasos](tuya.md#a-mano-con-la-página-de-tuya)) |
 
+## Probar los cambios
+
+Las pruebas usan un aire simulado y no tocan el de verdad. La segunda maneja la app instalada, así que antes hay que ejecutar `instalar.ps1`. No dependen del tamaño de la pantalla, porque buscan cada botón por su nombre, pero hasta ahora se han corrido en un solo PC, con Windows 11, y en un emulador.
+
+```powershell
+~\aire-motor\venv\Scripts\python -X utf8 motor\probar.py
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File app\probar.ps1
+```
+
+La de Android demora unos cinco minutos y necesita encendido un emulador de Android Studio con Android 13 o más nuevo. Se arma una app aparte, «Aire de prueba», que no se conecta con el motor ni con el aire de verdad:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File celular\compilar.ps1 -Prueba
+```
+
+```powershell
+~\aire-motor\venv\Scripts\python -X utf8 celular\probar.py
+```
+
 ## Fuentes
 
 - [Cuándo una automatización corre en la casa](https://developer.tuya.com/en/docs/iot-device-dev/tuyaos-gateway-local-linkage?id=Kc5xcmw9dasl6), [qué pasa con un horario en la nube si el equipo está desconectado](https://support.tuya.com/en/help/_detail/Kcb6leo7nedr0) y [qué pasa con una automatización sin red](https://support.tuya.com/en/help/_detail/K9d1qtjo1etxf), de Tuya.

@@ -130,28 +130,6 @@ Al conectarse, la app primero lee cómo ordena sus datos tu aire. Si no lo recon
 | `~\aire-motor\aire programar apagar 01:00` | Todos los días. También `lun,mar,vie` o `una-vez` al final |
 | `~\aire-motor\aire` | Muestra todos los comandos |
 
-## Probar los cambios
-
-Las pruebas usan un aire simulado y no tocan el de verdad. La segunda maneja la app instalada, así que antes hay que ejecutar `instalar.ps1`.
-
-```powershell
-~\aire-motor\venv\Scripts\python -X utf8 motor\probar.py
-```
-
-```powershell
-powershell -ExecutionPolicy Bypass -File app\probar.ps1
-```
-
-La de Android demora unos cinco minutos y necesita encendido un emulador de Android Studio con Android 13 o más nuevo. Se arma una app aparte, «Aire de prueba», que no se conecta con el motor ni con el aire de verdad:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File celular\compilar.ps1 -Prueba
-```
-
-```powershell
-~\aire-motor\venv\Scripts\python -X utf8 celular\probar.py
-```
-
 ## Privacidad
 
 - La clave del aire y su dirección viven en `%USERPROFILE%\aire-motor\aire.json`, fuera de esta carpeta. No aparecen en el código ni en el historial, que guarda 30 días.
@@ -173,7 +151,7 @@ powershell -ExecutionPolicy Bypass -File celular\compilar.ps1 -Prueba
 | [docs/requisitos.md](docs/requisitos.md) | Qué debe hacer la app y cómo sabremos que está lista |
 | [docs/dispositivo.md](docs/dispositivo.md) | Datos del aire y lo que acepta de verdad |
 | [docs/tuya.md](docs/tuya.md) | Cómo se consigue la clave del aire, con el QR o a mano, y los cuidados |
-| [docs/arquitectura.md](docs/arquitectura.md) | Cómo se arma, por qué así, alternativas y riesgos |
+| [docs/arquitectura.md](docs/arquitectura.md) | Cómo se arma, por qué así, cómo probar un cambio, alternativas y riesgos |
 | [docs/plan.md](docs/plan.md) | Fases y tareas |
 | `CLAUDE.md` | Contexto para seguir el proyecto con Claude Code |
 

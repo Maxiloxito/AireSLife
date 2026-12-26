@@ -132,28 +132,6 @@ When it connects, the app first reads how your AC arranges its data. If it doesn
 | `~\aire-motor\aire programar apagar 01:00` | Turns it off at 01:00 every day. You can end with `lun,mar,vie` (Monday, Tuesday, Friday) or `una-vez` (just once) |
 | `~\aire-motor\aire` | Shows all the commands |
 
-## Testing changes
-
-The tests use a simulated AC and don't touch the real one. The second one drives the installed app, so run `instalar.ps1` first.
-
-```powershell
-~\aire-motor\venv\Scripts\python -X utf8 motor\probar.py
-```
-
-```powershell
-powershell -ExecutionPolicy Bypass -File app\probar.ps1
-```
-
-The Android test takes about five minutes and needs an Android Studio emulator running Android 13 or newer. It builds a separate app, "Aire de prueba", which doesn't connect to the real engine or the real AC:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File celular\compilar.ps1 -Prueba
-```
-
-```powershell
-~\aire-motor\venv\Scripts\python -X utf8 celular\probar.py
-```
-
 ## Privacy
 
 - The AC's key and its address are kept in `%USERPROFILE%\aire-motor\aire.json`, outside this folder. They don't appear in the code or in the history, which keeps 30 days.
@@ -175,7 +153,7 @@ powershell -ExecutionPolicy Bypass -File celular\compilar.ps1 -Prueba
 | [docs/requisitos.md](docs/requisitos.md) | What the app must do and how we'll know it's ready |
 | [docs/dispositivo.md](docs/dispositivo.md) | The AC's data and what it really accepts |
 | [docs/tuya.md](docs/tuya.md) | How to get the AC's key, with the QR code or by hand, and what to be careful with |
-| [docs/arquitectura.md](docs/arquitectura.md) | How it's built and why, alternatives and risks |
+| [docs/arquitectura.md](docs/arquitectura.md) | How it's built and why, how to test a change, alternatives and risks |
 | [docs/plan.md](docs/plan.md) | Phases and tasks |
 | `CLAUDE.md` | Context to continue the project with Claude Code |
 
