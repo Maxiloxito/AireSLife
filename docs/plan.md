@@ -46,6 +46,7 @@ Cada fase termina con algo que se puede comprobar. «Con el aire real» quiere d
 - [x] Descargar la app de Android ya armada y firmada, sin Android Studio. El 25-12-2026. Al día siguiente, un celular real se actualizó a la 1.1 y conservó la vinculación, los horarios y lo que había cumplido. Con la 1.2 siguió vinculado y con sus alarmas puestas.
 - [x] Corregir lo que encontró una revisión de seguridad. El 26-12-2026: el motor pide [una contraseña interna](arquitectura.md#2-un-motor-que-no-se-apaga), [no se deja ahogar desde la red](arquitectura.md#8-la-app-de-android) y guarda 30 días de historial, y la clave ya no pasa a un celular nuevo. Lo del PC se instaló y se comprobó también con el aire real. Con Python al día, el 3.13.17, pasan las mismas pruebas.
 - [x] Medir [cuánto gasta la app](arquitectura.md#10-cuánto-gasta-la-app), en el PC y en un celular reales. El 26-12-2026: cerrada, casi nada. De paso se corrigió un descuido que hacía gastar casi el triple a la del PC.
+- [x] Un logo propio, el mismo en las dos apps y en la guía. El 26-12-2026: visto en Windows y en el emulador, también en un solo color, para quien usa los íconos con los colores de su celular.
 - [ ] Conectar el aire con un código QR, sin la página de desarrollador. Está hecho y probado con una cuenta simulada. Falta con una cuenta real: ver qué muestra SmartLife al confirmar y cuánto dura el código.
 
 **Lista cuando:** pasa una semana sin abrir SmartLife.

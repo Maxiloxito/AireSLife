@@ -6,7 +6,7 @@
   <color name="fondo">#2B000000</color>
   <color name="ambar">#FFD59A</color> <!-- solo para lo que salió mal -->
   <color name="gris">#4A4643</color> <!-- cuando no se sabe cómo está el aire -->
-  <color name="icono">#7F3D1E</color>
+  <color name="icono">#33489A</color> <!-- el azul del logo, para los avisos -->
   <dimen name="ruedas">172dp</dimen> <!-- en una pantalla alta son más grandes: ver values-h720dp -->
   <integer name="puerto">8767</integer> <!-- el del PC: el mismo de celulares.py -->
   <integer name="puerto_aire">6668</integer> <!-- el de los equipos de Tuya -->

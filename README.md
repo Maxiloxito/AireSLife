@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" width="96" alt="">
+
 # AireSLife
 
 **Español** | [English](README.en.md)
