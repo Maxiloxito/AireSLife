@@ -44,6 +44,7 @@ namespace Aire
             get { return elegida; }
             set
             {
+                if (value == elegida) return; // la app la repite cada segundo, y animar la marca sin moverla era la mitad de lo que gastaba
                 bool primera = elegida == null;
                 elegida = value;
                 foreach (var b in botones) b.IsChecked = (string)b.Tag == value;
