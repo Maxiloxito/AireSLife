@@ -10,10 +10,11 @@ Add-Type -Name Ventanas -Namespace Prueba -MemberDefinition '[DllImport("user32.
 [DllImport("user32.dll")] public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr c);'
 [void][Prueba.Ventanas]::SetThreadDpiAwarenessContext([IntPtr]-4) # que todo se mida en píxeles, sin la escala de la pantalla
 $env:AIRE_PUERTO = 8766 # otro puerto: no se cruza con el motor de verdad
+$permiso = "$HOME\aire-motor\permiso-8766.txt" # la contraseña interna del motor simulado
 $A = [Windows.Automation.AutomationElement]
 
 function Pedir($ruta, $cuerpo) {
-    $a = @{ Uri = "http://127.0.0.1:8766$ruta"; UseBasicParsing = $true; TimeoutSec = 20 }
+    $a = @{ Uri = "http://127.0.0.1:8766$ruta"; Headers = @{ Authorization = "Bearer $(Get-Content $permiso)" }; UseBasicParsing = $true; TimeoutSec = 20 }
     if ($cuerpo) { $a += @{ Method = 'Post'; ContentType = 'application/json'; Body = $cuerpo } }
     [Text.Encoding]::UTF8.GetString((Invoke-WebRequest @a).RawContentStream.ToArray()) | ConvertFrom-Json
 }
@@ -97,7 +98,8 @@ try {
     Esperar 'el panel lo muestra' { (Dice Titulo) -eq 'Apagado' }
     Usar Encender; Esperar 'encender' { (Aire).encendido }
     Usar Escala 26; Esperar 'temperatura con la escala' { (Aire).deseada -eq 26 }
-    Usar 'Subir un grado'; Usar 'Subir un grado'; Esperar 'dos toques seguidos' { (Aire).deseada -eq 28 }
+    $mas = (Buscar 'Subir un grado').GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern); $mas.Invoke(); $mas.Invoke() # buscarlo entre los dos toques puede demorar más de lo que la app los espera
+    Esperar 'dos toques seguidos' { (Aire).deseada -eq 28 }
     Usar 'Bajar un grado'; Esperar 'bajar un grado' { (Aire).deseada -eq 27 }
     Usar Alto; Esperar 'ventilador alto' { (Aire).ventilador -eq 'high' }
     Usar Dormir; Esperar 'dormir, que baja el ventilador' { (Aire).dormir -and (Aire).ventilador -eq 'low' }
@@ -158,6 +160,6 @@ try {
 } finally {
     if ($app -and -not $app.HasExited) { $app.Kill() }
     if (-not $motor.HasExited) { $motor.Kill() }
-    Remove-Item Env:AIRE_PUERTO, $idioma
+    Remove-Item Env:AIRE_PUERTO, $idioma, $permiso
     if ($elegido) { Set-Content $idioma $elegido }
 }

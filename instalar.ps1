@@ -20,7 +20,8 @@ if ($LASTEXITCODE) { throw 'No se pudo compilar la app. / Could not compile the 
 
 # Recién ahora detiene lo que esté andando y lo reemplaza
 Get-Process AireApp -ErrorAction SilentlyContinue | Where-Object Path -EQ "$destino\AireApp.exe" | Stop-Process -PassThru | Wait-Process
-try { [void](Invoke-WebRequest http://127.0.0.1:8765/detener -Method Post -ContentType application/json -Body '{}' -UseBasicParsing) } catch { } # no estaba andando
+$permiso = @{ Authorization = "Bearer $(Get-Content "$destino\permiso-8765.txt" -ErrorAction SilentlyContinue)" } # la contraseña interna del motor
+try { [void](Invoke-WebRequest http://127.0.0.1:8765/detener -Method Post -Headers $permiso -ContentType application/json -Body '{}' -UseBasicParsing) } catch { } # no estaba andando
 Copy-Item "$PSScriptRoot\motor\*" $destino -Include *.py, *.txt, *.cmd
 New-Item "$destino\textos" -ItemType Directory -Force | Out-Null
 Copy-Item "$PSScriptRoot\motor\textos\*.xml" "$destino\textos"

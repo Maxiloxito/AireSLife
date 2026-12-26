@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="io.github.maxiloxito.aire" android:versionCode="2" android:versionName="1.1">
+    package="io.github.maxiloxito.aire" android:versionCode="3" android:versionName="1.2">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/> <!-- al subir a 37 hay que pedir además ACCESS_LOCAL_NETWORK, o no podrá hablar con el PC -->
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/> <!-- para saber si está en un Wi-Fi -->
@@ -15,7 +15,7 @@
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/> <!-- avisar si algo no se cumplió -->
 
   <application android:label="@string/app" android:icon="@mipmap/icono" android:theme="@style/Aire" android:localeConfig="@xml/idiomas"
-      android:allowBackup="false" android:enableOnBackInvokedCallback="true">
+      android:allowBackup="false" android:dataExtractionRules="@xml/traspaso" android:enableOnBackInvokedCallback="true">
     <activity android:name="aire.Principal" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait"
         android:windowSoftInputMode="adjustResize"
         android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|keyboard|keyboardHidden|navigation">

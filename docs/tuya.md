@@ -71,7 +71,7 @@ En `tinytuya`, esas regiones se llaman `us` y `us-e`.
 En el uso diario, sí. El motor habla solo con el aire, dentro de la casa (comprobado el 24-12-2026), así que la página de desarrollador puede vencer y puedes dejar de abrir SmartLife. Quedan dos ataduras:
 
 - **La cuenta.** El aire tiene que seguir en tu cuenta de SmartLife, porque eliminarlo cambia la clave.
-- **La placa Wi-Fi del aire es de Tuya** y se conecta sola a sus servidores. Muchos routers permiten bloquearle internet a un solo equipo, pero antes hay que probar si el aire sigue obedeciendo tras varios días sin conexión.
+- **La placa Wi-Fi del aire es de Tuya** y se conecta sola a sus servidores, así que Tuya puede ver cómo está aunque uses solo esta app. Muchos routers permiten bloquearle internet a un solo equipo, pero antes hay que probar si el aire sigue obedeciendo tras varios días sin conexión.
 
 Cortar del todo obligaría a [cambiar esa placa](arquitectura.md#alternativas).
 

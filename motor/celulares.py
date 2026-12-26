@@ -70,16 +70,20 @@ class Puerta(ThreadingHTTPServer):
         super().__init__(ESCUCHA, atiende)
         self.tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         self.tls.load_cert_chain(archivo)
-        self.cupos = threading.BoundedSemaphore(20)  # que nadie en la red pueda ahogar al motor
+        self.abiertas = []  # de qué dirección es cada conexión
 
     def verify_request(self, _, de):
-        return ipaddress.ip_address(de[0]).is_private and self.cupos.acquire(blocking=False)
+        # Que nadie en la red pueda ahogar al motor, ni un solo equipo ocuparlas todas y dejar afuera al celular
+        cabe = ipaddress.ip_address(de[0]).is_private and len(self.abiertas) < 60 and self.abiertas.count(de[0]) < 20
+        if cabe:
+            self.abiertas.append(de[0])
+        return cabe
 
     def process_request_thread(self, conexion, de):
         try:
             super().process_request_thread(conexion, de)
         finally:
-            self.cupos.release()
+            self.abiertas.remove(de[0])
 
     def finish_request(self, conexion, de):
         conexion.settimeout(ESPERA)

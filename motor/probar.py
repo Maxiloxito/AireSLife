@@ -21,7 +21,7 @@ import threading
 import time
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import suppress
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -468,21 +468,37 @@ def prueba_cerrar_un_aviso():
     assert len(n.avisos()) == 2, "en el historial quedan los dos"
 
 
+def prueba_historial_viejo():
+    n = Noche()
+    n.hasta("25 01:01")
+    n.motor.db.execute("UPDATE historial SET momento = momento - ? WHERE tipo = 'horario'", (motor.GUARDAR - 60,))
+    n.motor.anotar("motor", "motor_empezo")
+    n.motor.ciclo()
+    assert len(n.filas()) == 1, "todavía no cumple el mes"
+    n.hasta("25 01:03")
+    assert not n.filas() and n.filas("motor"), "pasado un mes se borra, y lo demás queda"
+    n.reiniciar()
+    n.motor.ciclo()
+    assert not n.avisos(), "y no vuelve a anotarlo como si faltara"
+
+
 def prueba_pedidos():
     n = Noche()
     n.motor.ciclo()
     servidor = Servidor(("127.0.0.1", 0), Pedido)
-    servidor.motor = n.motor
+    servidor.motor, servidor.permiso = n.motor, "la-interna"
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     puerto = servidor.server_port
 
     def pedir(metodo, ruta, cuerpo=(), **cabeceras):
         c = http.client.HTTPConnection("127.0.0.1", puerto, timeout=5)
-        c.request(metodo, ruta, json.dumps(cuerpo or {}), {"Content-Type": "application/json"} | cabeceras)
+        c.request(metodo, ruta, json.dumps(cuerpo or {}), {"Content-Type": "application/json", "Authorization": "Bearer la-interna"} | cabeceras)
         r = c.getresponse()
         return r.status, json.loads(r.read())
 
     assert pedir("GET", "/estado")[1]["aire"]["encendido"] is True
+    for ajena in "", "Bearer ", "Bearer otra", "la-interna", "Bearer ñ":  # otro programa, otra cuenta de Windows o una página web
+        assert all(pedir(*que, Authorization=ajena)[0] in (400, 403) for que in motor.RUTAS), f"no debe obedecer con «{ajena}»"
     assert pedir("POST", "/orden", {"cambios": APAGAR})[1]["cumplida"] and not n.d.encendido
     assert pedir("POST", "/programar", {"cambios": APAGAR, "hora": "23:00", "dias": ""})[0] == 200
     assert [a["hora"] for a in pedir("GET", "/estado")[1]["automatizaciones"]] == ["23:00", "01:00"], "primero lo más próximo"
@@ -494,9 +510,7 @@ def prueba_pedidos():
     assert pedir("POST", "/activar", {"id": 99, "activa": True})[0] == 400
     assert pedir("POST", "/borrar", {"id": 99})[0] == 400 and pedir("GET", "/otra")[0] == 404 and pedir("GET", "/aire")[0] == 404
     assert pedir("POST", "/borrar", {"id": 99}, **{"Accept-Language": "en"})[1]["error"] == "There is no schedule 99."
-    # Lo que podría intentar una página web abierta en el mismo PC:
-    assert pedir("POST", "/orden", {"cambios": {"encendido": True}}, **{"Content-Type": "text/plain"})[0] == 403
-    assert pedir("POST", "/orden", {"cambios": {"encendido": True}}, Host="pagina-mala.com")[0] == 403 and not n.d.encendido
+    assert pedir("POST", "/orden", {"cambios": {"encendido": True}}, **{"Content-Type": "text/plain"})[0] == 403 and not n.d.encendido
     try:
         Servidor(("127.0.0.1", puerto), Pedido)
         raise AssertionError("dos motores a la vez")
@@ -542,10 +556,11 @@ class Celular:
     """Hace la parte del celular, como la app de Android."""
 
     def __init__(self, direccion):
-        self.direccion, self.llave, self.copia = direccion, None, ""
+        self.direccion, self.llave, self.copia, self.conexiones = direccion, None, "", []
 
     def pedir(self, metodo, ruta, **cuerpo):
         c = http.client.HTTPSConnection(*self.direccion, timeout=5, context=ssl._create_unverified_context())
+        self.conexiones.append(c)  # como la app, usa otra en cada pedido y no la cierra
         c.request(metodo, ruta, json.dumps(cuerpo), {"Content-Type": "application/json", "Authorization": f"Bearer {self.llave}", "Copia": self.copia})
         self.huella = celulares.hashlib.sha256(c.sock.getpeercert(binary_form=True)).digest()
         r = c.getresponse()
@@ -609,11 +624,21 @@ def prueba_celular():
     assert c.huella == huella, "y el celular reconoce al mismo motor"
 
     m = n.motor.celulares
-    trabada = socket.create_connection(m.puerta.server_address)  # alguien que se conecta y no dice nada
+    mudas = [socket.create_connection(m.puerta.server_address, 5, ("127.0.0.2", 0)) for _ in range(50)]  # otro equipo se conecta y no dice nada
     inicio = time.monotonic()
     assert c.pedir("GET", "/estado")[0] == 200 and time.monotonic() - inicio < 2, "no hace esperar a los demás"
-    trabada.close()
+    assert all(c.pedir("GET", "/estado")[0] == 200 for _ in range(30)), "y las que deja el celular no lo dejan afuera"
+    for muda in mudas:
+        muda.close()
     assert not m.puerta.verify_request(None, ("8.8.8.8", 1)), "nadie de fuera de la casa"
+    for enorme in b"Content-Length: -1\r\n\r\n", b"Content-Length: 100001\r\n\r\n", b"X: " + b"x" * 20_000:  # quiere llenar la memoria, y no está vinculado
+        s = ssl._create_unverified_context().wrap_socket(socket.create_connection(m.puerta.server_address, 5))
+        s.sendall(b"POST /orden HTTP/1.1\r\n" + enorme)
+        assert int(s.recv(12)[-3:]) in (400, 431), "lo rechaza sin esperar a que mande todo"
+        with suppress(ConnectionError):
+            while s.recv(9999):
+                pass  # y le corta
+        s.close()
     m.quitar(1)
     n.reloj.t += celulares.MES - 1
     m.revisar()
@@ -796,14 +821,23 @@ def prueba_red():
 
 def prueba_buscar():
     aire, nuevo = aire_falso(Reloj("2026-12-24 22:00")), aire_falso(Reloj("2026-12-24 22:00"))
-    with patch.object(conexion, "contesta", lambda datos, ip: nuevo if ip.endswith(".77") else None):
-        conexion.Aire.buscar(aire)
-    assert aire.d is nuevo.d, "si el router le cambió la dirección, sigue con él en la nueva"
-    with patch.object(conexion, "contesta", return_value=None):
-        conexion.Aire.buscar(aire)
-    assert aire.d is nuevo.d, "si no aparece, sigue probando en la misma"
-    with patch("socket.gethostbyname_ex", side_effect=socket.gaierror):  # le pasó al motor real, cuando el PC volvía de la suspensión
-        assert conexion.encontrar(aire.datos) is None, "sin red no hay dónde buscar, y no es un error"
+    nuevo.datos |= {"ip": "10.0.0.77"}  # la casa cambió de router
+
+    def buscar(mia, donde="nadie", hoy=date(2026, 12, 24)):
+        """Busca desde un PC con esa dirección, y cuenta a cuántas les habló."""
+        todas = []
+        with patch("socket.gethostbyname_ex", **({"return_value": ("", [], [mia])} if mia else {"side_effect": socket.gaierror})), \
+                patch.object(conexion, "contesta", lambda datos, ip: todas.append(ip) or (nuevo if ip == donde else None)), \
+                patch.object(conexion, "date", **{"today.return_value": hoy}):
+            conexion.Aire.buscar(aire)
+        return len(todas)
+
+    assert buscar("192.168.0.9") == buscar("192.168.0.9") == 254 and aire.d is not nuevo.d, "en su red insiste"
+    assert buscar("172.16.0.9") == 254 and buscar("172.16.0.9") == 0, "en otra, como la de un café, mira una vez al día"
+    assert buscar("172.16.0.9", hoy=date(2026, 12, 25)) == 254, "por si es la casa con un router nuevo, y ese día el aire estaba apagado"
+    assert buscar(None) == 0, "sin red no hay dónde buscar, y no es un error"  # le pasó al motor real, cuando el PC volvía de la suspensión
+    assert buscar("10.0.0.9", "10.0.0.77") and aire.d is nuevo.d, "pero si la casa cambió de router, lo encuentra"
+    assert buscar("10.0.0.9") == buscar("10.0.0.9") == 254 and aire.d is nuevo.d, "y esa pasa a ser su red. Si no aparece, sigue probando en la misma"
 
 
 def demo():

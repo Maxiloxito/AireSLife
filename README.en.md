@@ -28,7 +28,7 @@ The problem: SmartLife is slow, its features fall short and you can't rely on it
 
 ![The Android app with the PC off: the panel, the schedules and a new schedule](docs/en/celular.png)
 
-**What still needs testing.** The Android app has been used on a real phone, with and without the PC. Schedules without the PC have only been tested on the emulator. We also still have to test connecting with a real SmartLife account and what happens when the internet is down, and to measure power use. The details are in the [plan](docs/plan.md).
+**What still needs testing.** The Android app has been used on a real phone, with and without the PC, and it ran a night's schedules while the PC was asleep. We still have to try it on other phones, test connecting with a real SmartLife account, find out what happens when the internet is down, and measure power use. The details are in the [plan](docs/plan.md).
 
 This guide is in English. The documents in `docs/`, the comments in the code and the PowerShell commands are in Spanish.
 
@@ -51,7 +51,7 @@ The reasons and the alternatives are in [docs/arquitectura.md](docs/arquitectura
 
 You need:
 
-- Windows 10 or 11 and [Python](https://www.python.org/downloads/) 3.10 or newer. It has only been tested with Windows 11 and Python 3.13.
+- Windows 10 or 11 and [Python](https://www.python.org/downloads/) 3.10 or newer. It has only been tested with Windows 11 and Python 3.13. Keep Python up to date: it encrypts what the phone and the PC say to each other.
 - The AC already added in SmartLife, and the PC connected to the same router as the AC.
 
 1. Download this folder with **Code** and **Download ZIP**, unzip it, open PowerShell in it and run:
@@ -77,10 +77,10 @@ To start it with Windows, turn on **Open when Windows starts** in its settings. 
 You need Android 8 or newer, and the PC app already connected to your AC.
 
 1. On your phone, download **[aire.apk](../../releases/latest/download/aire.apk)** and open it. Android asks for your permission to install it, because it doesn't come from its store. To update, do the same.
-2. On the PC, open the app's settings and choose **Use from your phone**. If Windows asks about Python, allow it.
+2. On the PC, check in the Windows settings that your home Wi-Fi is a **private network**. That way the entrance for your phone opens at home, and not on a café's network. Then open the app's settings and choose **Use from your phone**. If Windows asks about Python, allow it only on private networks.
 3. Open Aire on your phone, on the same Wi-Fi as the PC. Both show a number: if it's the same one, accept it on both. You do this only once, and then you can turn off the PC. With the app open, the phone may take 10 seconds or more to carry on by itself.
 
-If it can't find the PC, search for "firewall" in the Start menu, open the list of allowed apps and check that Python is allowed on your type of network.
+If it can't find the PC, search for "firewall" in the Start menu, open the list of allowed apps and check that Python is allowed on private networks.
 
 **So that it runs the schedules with the PC off:**
 
@@ -141,11 +141,12 @@ powershell -ExecutionPolicy Bypass -File celular\compilar.ps1 -Prueba
 
 ## Privacy
 
-- The AC's key and its address are kept in `%USERPROFILE%\aire-motor\aire.json`, outside this folder. They don't appear in the code or in the history.
-- Each phone you link gets that key, so that it can use the AC without the PC. It stays inside the app, where other apps can't read it, and it isn't included in backups. If you remove the phone on the PC, it deletes the key the next time it finds the PC, if that's within a month. **If you lose the phone,** remove it on the PC. To make that key useless, add the AC to SmartLife again and connect it again in the app.
-- The engine only listens inside the PC. If you link a phone, it also opens an encrypted entrance on your home network, which only obeys the phones you accepted. It closes when the phones you removed have found out, or after a month.
+- The AC's key and its address are kept in `%USERPROFILE%\aire-motor\aire.json`, outside this folder. They don't appear in the code or in the history, which keeps 30 days.
+- Each phone you link gets that key, so that it can use the AC without the PC. It stays inside the app, where other apps can't read it. It isn't included in backups and doesn't move to a new phone: you have to link that one. If you remove the phone on the PC, it deletes the key the next time it finds the PC, if that's within a month. **If you lose the phone,** remove it on the PC. To make that key useless, add the AC to SmartLife again and connect it again in the app.
+- The engine only listens inside the PC, and only obeys the programs you open with your Windows account: they use an internal password, which changes every time the engine starts. If you link a phone, it also opens an encrypted entrance on your home network, which only obeys the phones you accepted. It closes when the phones you removed have found out, or after a month.
 - It goes out to the internet only when you connect the AC with the QR code. It asks Tuya for the list of your devices, saves the key of the AC you chose and closes the session.
 - The Android app talks only to your PC and to the AC, inside your home.
+- **Tuya still sees the AC,** even if you don't use SmartLife: its Wi-Fi board connects to Tuya's servers by itself. The app can't prevent it ([what you can do](docs/tuya.md#podemos-desvincularnos-de-tuya)).
 - The pictures in this guide were made with a simulated AC and a simulated account.
 
 ## What's in this folder

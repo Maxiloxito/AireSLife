@@ -1,9 +1,10 @@
 """Motor del aire: cumple los horarios, comprueba cada orden y anota lo que pasa.
 
-Escucha solo dentro de este PC (127.0.0.1). Por ahí le hablan la app y los comandos de mando.py. Los celulares tienen
-su propia puerta, en celulares.py.
+Escucha solo dentro de este PC (127.0.0.1), y a quien traiga la contraseña interna: la app y los comandos de mando.py.
+Los celulares tienen su propia puerta, en celulares.py.
 """
 import json
+import secrets
 import sqlite3
 import sys
 import threading
@@ -11,6 +12,7 @@ import time
 import traceback
 from contextlib import suppress
 from datetime import date, datetime
+from http.client import HTTPException
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -18,7 +20,7 @@ from ajustes import conocido, revisar
 from celulares import Celulares, sellar
 from conexion import Aire, cumple, encontrar
 from horario import consejo, local, ocurrencias, proxima
-from mando import PUERTO
+from mando import PERMISO, PUERTO
 from textos import IDIOMA, TEXTOS, cuando, decir, en_palabras
 
 PRIVADO = Path.home() / "aire-motor" / "aire.json"  # ID, IP, clave y versión. Siempre aquí, aunque el motor corra desde otra carpeta
@@ -31,6 +33,7 @@ PREVIA = 10 * 60  # cuánto antes de la hora avisa si el aire no responde
 PACIENCIA = 5 * 60  # cuánto reintenta antes de avisar
 LIMITE = 2 * 3600  # atraso máximo: apagar o bajar la temperatura tarde todavía sirve
 LIMITE_ENCENDER = 10 * 60  # encender tarde, casi nunca
+GUARDAR = 30 * 86400  # cuánto dura el historial. Siempre más que la semana que se revisa al partir: si no, volvería a anotar lo ya cumplido
 
 TABLAS = """
 CREATE TABLE IF NOT EXISTS automatizaciones (
@@ -119,6 +122,7 @@ class Motor:
             estado = self.seguro(self.leer)
             self.seguro(self.cumplir, estado or {})
             self.seguro(self.revisar_antes)
+        self.seguro(self.podar)
         self.seguro(self.celulares.revisar)
 
     def seguro(self, paso, *datos):
@@ -216,6 +220,10 @@ class Motor:
                 t = proxima(a, ahora)
                 if t and t - ahora <= PREVIA:
                     self.avisar(("previa", a["id"], t), "aviso_previo", a["cambios"], hora=a["hora"])
+
+    def podar(self):
+        """Borra lo más viejo del historial, que muestra a qué hora hay gente en la casa."""
+        self.db.execute("DELETE FROM historial WHERE momento < ? AND NOT pendiente", (self.ahora() - GUARDAR,))
 
     # --- lo que se le puede pedir ---
 
@@ -407,23 +415,46 @@ SIN_PC = {  # lo que un celular necesita para seguir solo cuando este PC no est�
 }
 
 
+class Cabeceras:
+    """Las de un pedido, hasta 16 KB. Python acepta más de 6 MB, y al leerlas todavía no se sabe quién habla."""
+
+    def __init__(self, llega):
+        self.llega, self.quedan = llega, 16_384
+
+    def readline(self, largo):
+        linea = self.llega.readline(min(largo, self.quedan + 1))
+        self.quedan -= len(linea)
+        if self.quedan < 0:
+            raise HTTPException  # http.server lo rechaza y corta la conexión
+        return linea
+
+
 class Pedido(BaseHTTPRequestHandler):
     """Un pedido hecho desde este mismo PC."""
     timeout = 10
     rutas = RUTAS
 
+    def parse_request(self):
+        todo, self.rfile = self.rfile, Cabeceras(self.rfile)
+        try:
+            return super().parse_request()
+        finally:
+            self.rfile = todo
+
     def permitido(self):
-        # Una página web abierta en este PC no debe poder darle órdenes al aire: el navegador no la deja
-        # cambiar Host, ni mandar application/json a otro sitio sin un permiso que aquí nunca se da.
-        return self.headers["Host"] in (f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}")
+        # Está en un archivo que solo lee la cuenta de la persona. Sin esto, cualquier programa, otra cuenta de Windows o una
+        # página web podrían darle órdenes al aire, y hasta vincularse como celular y llevarse su clave.
+        return secrets.compare_digest(self.headers["Authorization"] or "", f"Bearer {self.server.permiso}")
 
     def atender(self):
         accion = self.rutas.get((self.command, self.path))
         idioma = self.headers["Accept-Language"]
         IDIOMA.set(idioma if idioma in TEXTOS else "es")
         try:
-            # Se lee siempre, también si se va a rechazar: cerrar con datos sin leer puede botar la respuesta.
-            cuerpo = self.rfile.read(min(int(self.headers["Content-Length"] or 0), 100_000))
+            largo = int(self.headers["Content-Length"] or 0)
+            if not 0 <= largo <= 100_000:  # con uno negativo, read() no pararía hasta llenar la memoria
+                raise ValueError(decir("no_permitido"))
+            cuerpo = self.rfile.read(largo)  # también si se va a rechazar: cerrar con datos sin leer puede botar la respuesta
             if not self.permitido() or (self.command == "POST" and self.headers["Content-Type"] != "application/json"):
                 return self.responder(403, {"error": decir("no_permitido")})
             if not accion:
@@ -450,8 +481,8 @@ class Pedido(BaseHTTPRequestHandler):
 class PedidoCelular(Pedido):
     """Un pedido que llega por la red de la casa: solo de un celular vinculado, y solo para usar el aire."""
     rutas = VINCULAR | SIN_PC | {r: RUTAS[r] for r in RUTAS if r[1] in ("/estado", "/historial", "/visto", "/orden", "/programar", "/activar", "/borrar")}
-    protocol_version = "HTTP/1.1"  # deja la conexión abierta: rehacer la cifrada en cada pedido la haría lenta
     disable_nagle_algorithm = True
+    # Sin HTTP/1.1, que deja la conexión abierta: si el PC se suspende, el celular tardaría hasta 15 segundos en notarlo y seguir solo
 
     def permitido(self):
         return (self.command, self.path) in VINCULAR or self.server.motor.celulares.conoce(self.headers["Authorization"], self.headers["Copia"])
@@ -466,6 +497,8 @@ def main(base=BASE, cada=CADA):
         servidor = Servidor(("127.0.0.1", PUERTO), Pedido)
     except OSError:
         sys.exit("El motor ya está funcionando.")
+    servidor.permiso = secrets.token_urlsafe(32)
+    PERMISO.write_text(servidor.permiso)
     motor = servidor.motor = Motor(Aire(json.loads(PRIVADO.read_text(encoding="utf-8"))) if PRIVADO.exists() else None, base)
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     motor.anotar("motor", "motor_empezo")

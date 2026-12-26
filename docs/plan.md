@@ -41,9 +41,10 @@ Cada fase termina con algo que se puede comprobar. «Con el aire real» quiere d
 - [x] Encender y apagar por intervalos. Con el aire real, el 25-12-2026: el PC cumplió cuatro horarios seguidos, en ventilación.
 - [x] Cerrar el panel del PC con un clic en otra parte. Se quedaba abierto si la app partía mientras se usaba otra ventana, y al tocar los números se volvía a abrir. Corregido el 25-12-2026.
 - [x] Que un aviso cerrado no vuelva a salir. El PC lo olvidaba al abrir la app de nuevo, y en el celular había que cerrarlo aparte. Además parecía de hoy aunque fuera de ayer. Corregido el 25-12-2026.
-- [ ] Cumplir los horarios así: una noche completa con el PC apagado y el aire real.
+- [x] Cumplir los horarios así, una noche completa. Con el aire real y un celular real, la noche del 25 al 26-12-2026, con el PC suspendido: cumplió los cinco al primer intento, entre 4 y 5 segundos después de cada hora, y el PC los anotó al volver.
 - [x] En español y en inglés, las dos apps, el motor y la guía. El 25-12-2026.
-- [x] Descargar la app de Android ya armada y firmada, sin Android Studio. El 25-12-2026.
+- [x] Descargar la app de Android ya armada y firmada, sin Android Studio. El 25-12-2026. Al día siguiente, un celular real se actualizó a la 1.1 y conservó la vinculación, los horarios y lo que había cumplido.
+- [x] Corregir lo que encontró una revisión de seguridad. El 26-12-2026: el motor pide [una contraseña interna](arquitectura.md#2-un-motor-que-no-se-apaga), [no se deja ahogar desde la red](arquitectura.md#8-la-app-de-android) y guarda 30 días de historial, y la clave ya no pasa a un celular nuevo. Lo del PC se instaló y se comprobó también con el aire real.
 - [ ] Conectar el aire con un código QR, sin la página de desarrollador. Está hecho y probado con una cuenta simulada. Falta con una cuenta real: ver qué muestra SmartLife al confirmar y cuánto dura el código.
 
 **Lista cuando:** pasa una semana sin abrir SmartLife.

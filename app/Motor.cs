@@ -84,6 +84,8 @@ namespace Aire
     static class Motor
     {
         public static readonly int Puerto = int.Parse(Environment.GetEnvironmentVariable("AIRE_PUERTO") ?? "8765");
+        // La contraseña interna: el motor pone otra cada vez que parte, y solo la puede leer esta cuenta de Windows
+        static readonly string permiso = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), @"aire-motor\permiso-" + Puerto + ".txt");
         static readonly HttpClient cliente = new HttpClient(new HttpClientHandler { UseProxy = false }) { Timeout = TimeSpan.FromSeconds(40) };
         static readonly JavaScriptSerializer json = new JavaScriptSerializer();
         static DateTime arrancado;
@@ -93,6 +95,7 @@ namespace Aire
             if (!Escucha()) throw new ErrorDelMotor(Idioma.T("El motor no está funcionando.")); // sin esto, Windows tarda dos segundos en decirlo
             var pedido = new HttpRequestMessage(cuerpo == null ? HttpMethod.Get : HttpMethod.Post, "http://127.0.0.1:" + Puerto + ruta);
             pedido.Headers.AcceptLanguage.ParseAdd(Idioma.Actual);
+            pedido.Headers.Authorization = new AuthenticationHeaderValue("Bearer", File.ReadAllText(permiso));
             if (cuerpo != null)
             {
                 pedido.Content = new StringContent(json.Serialize(cuerpo));

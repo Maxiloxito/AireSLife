@@ -4,11 +4,13 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
 from horario import local
 from textos import TEXTOS, cuando, en_palabras
 
 PUERTO = int(os.environ.get("AIRE_PUERTO", 8765))
+PERMISO = Path.home() / "aire-motor" / f"permiso-{PUERTO}.txt"  # la contraseña interna: el motor pone otra cada vez que parte
 AIRE = r"~\aire-motor\aire"  # así se escribe en PowerShell
 DIAS = TEXTOS["es"]["dias"].split(",")
 AYUDA = f"""Comandos. Se escriben con la ruta completa, por ejemplo {AIRE} estado
@@ -35,8 +37,8 @@ PALABRAS = {
 def pedir(ruta, metodo="POST", **cuerpo):
     c = http.client.HTTPConnection("127.0.0.1", PUERTO, timeout=90)
     try:
-        c.request(metodo, ruta, json.dumps(cuerpo), {"Content-Type": "application/json"})
-    except ConnectionRefusedError:
+        c.request(metodo, ruta, json.dumps(cuerpo), {"Content-Type": "application/json", "Authorization": f"Bearer {PERMISO.read_text()}"})
+    except (ConnectionRefusedError, FileNotFoundError):
         sys.exit(f"El motor no está funcionando. Para echarlo a andar, abre la app Aire o escribe {AIRE} motor")
     r = c.getresponse()
     datos = json.loads(r.read())

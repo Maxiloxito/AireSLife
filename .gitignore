@@ -21,6 +21,10 @@ __pycache__/
 *.db
 *.db-journal
 
+# La llave con que el motor cifra lo que habla con los celulares
+*.pem
+*.nuevo
+
 # Llaves para firmar la app de Android
 *.keystore
 *.jks

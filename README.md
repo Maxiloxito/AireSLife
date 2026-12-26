@@ -28,7 +28,7 @@ El problema: SmartLife va lenta, sus funciones se quedan cortas y sus automatiza
 
 ![La app de Android con el PC apagado: el panel, los horarios y un horario nuevo](docs/celular.png)
 
-**Lo que falta probar.** La app de Android ya se usó en un celular real, con el PC y sin él. Los horarios sin el PC, solo en el emulador. También falta probar la conexión con una cuenta real de SmartLife y qué pasa con internet cortado, y medir el consumo. El detalle está en el [plan](docs/plan.md).
+**Lo que falta probar.** La app de Android ya se usó en un celular real, con el PC y sin él, y cumplió los horarios de una noche con el PC suspendido. Falta verla en otros celulares, probar la conexión con una cuenta real de SmartLife, saber qué pasa con internet cortado y medir el consumo. El detalle está en el [plan](docs/plan.md).
 
 ## Cómo funciona
 
@@ -49,7 +49,7 @@ Las razones y las alternativas están en [docs/arquitectura.md](docs/arquitectur
 
 Hace falta:
 
-- Windows 10 u 11 y [Python](https://www.python.org/downloads/) 3.10 o más nuevo. Solo se ha probado con Windows 11 y Python 3.13.
+- Windows 10 u 11 y [Python](https://www.python.org/downloads/) 3.10 o más nuevo. Solo se ha probado con Windows 11 y Python 3.13. Mantén Python al día: es el que cifra lo que hablan el celular y el PC.
 - El aire agregado en SmartLife, y el PC conectado al mismo router que el aire.
 
 1. Descarga esta carpeta con **Code** y **Download ZIP**, descomprímela, abre PowerShell en ella y ejecuta:
@@ -75,10 +75,10 @@ Para que parta con Windows, activa **Abrir al iniciar Windows** en sus ajustes. 
 Hace falta Android 8 o más nuevo, y la app del PC ya conectada con tu aire.
 
 1. En el celular, descarga **[aire.apk](../../releases/latest/download/aire.apk)** y ábrelo. Android te pide permiso para instalarlo, porque no viene de su tienda. Para actualizar, se hace lo mismo.
-2. En el PC, abre los ajustes de la app y elige **Usar desde el celular**. Si Windows pregunta por Python, permítelo.
+2. En el PC, revisa en la configuración de Windows que el Wi-Fi de tu casa sea una **red privada**. Así la entrada para el celular se abre en tu casa, y no en la red de un café. Después abre los ajustes de la app y elige **Usar desde el celular**. Si Windows pregunta por Python, permítelo solo en redes privadas.
 3. Abre Aire en el celular, con el mismo Wi-Fi que el PC. Los dos muestran un número: si es el mismo, acéptalo en los dos. Es una sola vez, y ya puedes apagar el PC. Con la app abierta, el celular puede demorar unos 10 segundos o más en seguir solo.
 
-Si no encuentra el PC, busca «firewall» en el menú Inicio, abre la lista de aplicaciones permitidas y revisa que Python lo esté en tu tipo de red.
+Si no encuentra el PC, busca «firewall» en el menú Inicio, abre la lista de aplicaciones permitidas y revisa que Python lo esté en las redes privadas.
 
 **Para que cumpla los horarios con el PC apagado:**
 
@@ -139,11 +139,12 @@ powershell -ExecutionPolicy Bypass -File celular\compilar.ps1 -Prueba
 
 ## Privacidad
 
-- La clave del aire y su dirección viven en `%USERPROFILE%\aire-motor\aire.json`, fuera de esta carpeta. No aparecen en el código ni en el historial.
-- Cada celular que vinculas recibe esa clave, para usar el aire sin el PC. Queda en la app, donde las otras no pueden leerla ni entra en las copias de seguridad. Si lo quitas en el PC, la borra la próxima vez que lo encuentre, si es dentro de un mes. **Si lo pierdes,** quítalo en el PC, y para que esa clave deje de servir vuelve a agregar el aire en SmartLife y conéctalo de nuevo en la app.
-- El motor escucha solo dentro del PC. Si vinculas un celular, abre además una entrada cifrada en la red de la casa, que obedece solo a los celulares que aceptaste. Se cierra cuando los que quitaste ya se enteraron, o al mes.
+- La clave del aire y su dirección viven en `%USERPROFILE%\aire-motor\aire.json`, fuera de esta carpeta. No aparecen en el código ni en el historial, que guarda 30 días.
+- Cada celular que vinculas recibe esa clave, para usar el aire sin el PC. Queda en la app, donde las otras no pueden leerla. No entra en las copias de seguridad ni pasa a un celular nuevo: ese hay que vincularlo. Si lo quitas en el PC, la borra la próxima vez que lo encuentre, si es dentro de un mes. **Si lo pierdes,** quítalo en el PC, y para que esa clave deje de servir vuelve a agregar el aire en SmartLife y conéctalo de nuevo en la app.
+- El motor escucha solo dentro del PC, y obedece solo a los programas que abres con tu cuenta de Windows: usan una contraseña interna, que cambia cada vez que parte. Si vinculas un celular, abre además una entrada cifrada en la red de la casa, que obedece solo a los celulares que aceptaste. Se cierra cuando los que quitaste ya se enteraron, o al mes.
 - Sale a internet solo cuando conectas el aire con el código QR. Le pide a Tuya la lista de tus equipos, guarda la clave del aire que elegiste y cierra la sesión.
 - La app de Android habla solo con tu PC y con el aire, dentro de la casa.
+- **Tuya sigue viendo el aire,** aunque no uses SmartLife: su placa Wi-Fi se conecta sola a los servidores de Tuya. La app no puede evitarlo ([qué se puede hacer](docs/tuya.md#podemos-desvincularnos-de-tuya)).
 - Las fotos de esta guía se hicieron con un aire y una cuenta simulados.
 
 ## Qué hay en esta carpeta

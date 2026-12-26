@@ -31,6 +31,7 @@ ADB = Path(os.environ.get("ANDROID_HOME") or Path(os.environ["LOCALAPPDATA"], "A
 APK = next((a for a in sys.argv[1:] if a.endswith(".apk")), Path.home() / "aire-celular/aire-prueba.apk")
 APP = "io.github.maxiloxito.aire.prueba"
 CLAVE = "0123456789abcdef"
+PERMISO = Path.home() / "aire-motor/permiso-8766.txt"  # la contraseña interna del motor simulado
 conexion.PUERTO = 6669  # la del aire simulado
 vista = {}  # lo que había en la pantalla la última vez que se miró
 
@@ -38,8 +39,9 @@ vista = {}  # lo que había en la pantalla la última vez que se miró
 def pedir(ruta, **cuerpo):
     """Hace la parte del PC."""
     datos = None if ruta in ("/estado", "/historial") else json.dumps(cuerpo).encode()
+    cabeceras = {"Content-Type": "application/json", "Authorization": f"Bearer {PERMISO.read_text()}"}
     try:
-        return json.load(urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:8766" + ruta, datos, {"Content-Type": "application/json"}), timeout=20))
+        return json.load(urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:8766" + ruta, datos, cabeceras), timeout=20))
     except urllib.error.HTTPError as e:
         raise AssertionError(json.load(e)["error"])
 
@@ -100,6 +102,7 @@ def iniciar(*modo):
     # En Windows, el python.exe de un entorno virtual solo lanza a otro. Aquí hace falta el de verdad, para poder congelarlo
     orden = [sys._base_executable, "-B", "-X", "utf8", "probar.py", *modo]
     entorno = os.environ | {"AIRE_PUERTO": "8766", "__PYVENV_LAUNCHER__": sys.executable}
+    PERMISO.unlink(missing_ok=True)  # la de la vez anterior ya no sirve
     andando.append(subprocess.Popen(orden, cwd=MOTOR, env=entorno, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, text=True))
     return andando[-1]
 
@@ -247,5 +250,6 @@ if __name__ == "__main__":
             finally:
                 for proceso in andando:
                     proceso.kill(), proceso.wait()
+                PERMISO.unlink(missing_ok=True)
                 poner_hora()
                 adb("shell", f"pm clear {APP}; svc wifi enable; settings put global auto_time 1")  # si algo quedó pendiente, lo cumpliría en la próxima

@@ -4,6 +4,7 @@ import socket
 import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import suppress
+from datetime import date
 from functools import partial
 
 import tinytuya
@@ -19,13 +20,17 @@ def cumple(estado, cambios):
     return bool(estado) and all(estado[nombre] == valor for nombre, valor in cambios.items())
 
 
+def redes():
+    """Cómo empiezan las direcciones de este PC, como «192.168.1». Ninguna si está sin red: por ejemplo, volviendo de la suspensión."""
+    try:
+        return {ip.rpartition(".")[0] for ip in socket.gethostbyname_ex(socket.gethostname())[2]}
+    except OSError:
+        return set()
+
+
 def encontrar(datos):
     """El aire, ya conectado, o None si no está en la red. Es el equipo de Tuya que entiende su clave."""
-    try:
-        redes = {ip.rpartition(".")[0] for ip in socket.gethostbyname_ex(socket.gethostname())[2]}  # las de este PC
-    except OSError:  # está sin red: por ejemplo, volviendo de la suspensión
-        return None
-    direcciones = [f"{red}.{n}" for red in redes for n in range(1, 255)]  # shortcut: redes de 254 direcciones, la normal en una casa
+    direcciones = [f"{red}.{n}" for red in redes() for n in range(1, 255)]  # shortcut: redes de 254 direcciones, la normal en una casa
     with ThreadPoolExecutor(254) as grupo:
         return next(filter(None, grupo.map(partial(contesta, datos), direcciones)), None)
 
@@ -40,6 +45,7 @@ def contesta(datos, ip):
 class Aire:
     def __init__(self, datos):
         self.datos = datos  # nunca imprimir self.datos ni self.d: muestran la clave
+        self.recorridas = None  # las redes que ya revisó enteras, y qué día
         self.d = tinytuya.Device(
             datos["id"], datos["ip"], datos["clave"], version=datos["version"], persist=True,
             connection_timeout=4, connection_retry_limit=1, send_retry_limit=1, port=PUERTO,
@@ -75,6 +81,11 @@ class Aire:
             time.sleep(0.3)
 
     def buscar(self):
-        """Si el router le cambió la dirección al aire, lo encuentra recorriendo la red."""
+        """Si el router le cambió la dirección al aire, lo encuentra recorriendo la red. Otra que no sea la suya puede ser
+        la casa con un router nuevo, o un café: esa la recorre una vez al día."""
+        aqui = redes(), date.today()
+        if self.datos["ip"].rpartition(".")[0] not in aqui[0] and aqui == self.recorridas:
+            return
+        self.recorridas = aqui
         if aire := encontrar(self.datos):
             self.datos, self.d = aire.datos, aire.d

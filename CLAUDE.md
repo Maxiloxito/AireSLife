@@ -12,6 +12,7 @@ App que reemplaza a SmartLife para controlar un aire acondicionado portátil con
 ## Cómo está hecha
 
 - Un motor en Python con `tinytuya` (`motor/`), que habla con el aire por Wi-Fi y con el protocolo 3.5. La lógica va ahí, y las apps hablan con él.
+- La app y los comandos le muestran al motor una contraseña interna, que cambia cada vez que parte (`permiso-8765.txt`, junto a `aire.json`). Lo que le hable al motor tiene que mandarla.
 - Si el PC está apagado, la app de Android le habla directo al aire y cumple los horarios. Por eso `celular/src/aire/Motor.java` y `Horario.java` repiten lo que hacen `motor.py` y `horario.py`: un cambio de lógica o de plazos va en los dos lados.
 - La app de la barra de tareas es de C# con WPF (`app/`). Se compila con el `csc.exe` que trae Windows, que solo entiende C# 5: sin `?.`, `$""` ni `=>` en miembros.
 - La app de Android es de Java, sin librerías ni Gradle (`celular/`), y funciona desde Android 8. Le habla al motor por el Wi-Fi, cifrado, y se vincula comparando un número (`motor/celulares.py`).

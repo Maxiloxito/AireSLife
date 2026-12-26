@@ -27,7 +27,7 @@ Las horas son las del equipo donde corre el motor, incluidos los cambios de hora
 
 ## Ciclos de noche
 
-La idea: encender una hora, dejarlo apagado tres y encenderlo otra hora. Se arma con cuatro horarios: encender, apagar, encender y apagar. Con el aire simulado, el motor cumplió los cuatro, y el celular con el PC apagado también (24-12-2026). Con el aire real, el PC cumplió dos encendidos y dos apagados seguidos, en ventilación y a lo más 4 segundos después de cada hora (25-12-2026). Falta una noche, y que los cumpla el celular.
+La idea: encender una hora, dejarlo apagado tres y encenderlo otra hora. Se arma con cuatro horarios: encender, apagar, encender y apagar. Con el aire simulado, el motor cumplió los cuatro, y el celular con el PC apagado también (24-12-2026). Con el aire real, el PC cumplió dos encendidos y dos apagados seguidos, en ventilación y a lo más 4 segundos después de cada hora (25-12-2026). La noche siguiente, un celular real cumplió solo cinco horarios con el aire real, en frío y con el PC suspendido.
 
 **¿Daña el compresor?** Por lo que encontramos, no. Lo que lo desgasta es partir muchas veces seguidas o volver a partir a los pocos minutos. Tecumseh, que fabrica compresores rotativos, pide para refrigeración comercial no pasar de 5 partidas por hora y dejarlo andar lo suficiente para que el aceite vuelva. Tosot espera 3 minutos antes de volver a partirlo. Ese ciclo parte 2 veces en toda la noche. No encontramos el manual de este modelo, así que no lo confirma su fabricante.
 

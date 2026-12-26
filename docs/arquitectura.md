@@ -36,7 +36,7 @@ Mientras el PC está, solo el motor habla con el aire, y las apps hablan con el 
 
 | En `motor/` | Qué hace |
 |---|---|
-| `conexion.py` | Lee el aire, le da órdenes y lo encuentra en la red |
+| `conexion.py` | Lee el aire, le da órdenes y lo encuentra en la red. Si el PC está en otra, como la de un café, la recorre una vez al día |
 | `smartlife.py` | Le pide la clave del aire a la cuenta de SmartLife, con un código QR |
 | `ajustes.py` | Qué se le puede pedir al aire, y cómo se dice en palabras |
 | `horario.py` | Calcula cuándo toca cada automatización, con los cambios de hora de Chile, y aconseja [si harían partir muy seguido al aire](requisitos.md#ciclos-de-noche) |
@@ -44,13 +44,15 @@ Mientras el PC está, solo el motor habla con el aire, y las apps hablan con el 
 | `celulares.py` | Los celulares vinculados, y la entrada cifrada que usan |
 | `textos.py` y `textos/` | Lo que dice el motor, en español y en inglés. La app de Android usa los mismos archivos |
 | `mando.py` | Los comandos (`aire estado`, `aire programar`...) |
-| `probar.py` | 30 pruebas con un aire simulado que se corta, no obedece, pierde órdenes o manda estados viejos, y con una cuenta y un celular simulados |
+| `probar.py` | 31 pruebas con un aire simulado que se corta, no obedece, pierde órdenes o manda estados viejos, y con una cuenta y un celular simulados |
 
-`instalar.ps1` copia el motor a `%USERPROFILE%\aire-motor`, fuera de OneDrive, y compila ahí la app. En esa carpeta quedan también las librerías (`venv\`), la clave del aire (`aire.json`), los horarios y el historial (`motor.db`).
+`instalar.ps1` copia el motor a `%USERPROFILE%\aire-motor`, fuera de OneDrive, y compila ahí la app. En esa carpeta quedan también las librerías (`venv\`), la clave del aire (`aire.json`), los horarios y el historial de los últimos 30 días (`motor.db`).
 
 **Una trampa de `sqlite3`.** Python guarda cada consulta para volver a usarla, y si dos hilos hacen la misma a la vez se mezclan: faltan filas, o se cruzan. Con tres hilos leyendo sin parar salía mala 1 de cada 5 lecturas (comprobado el 24-12-2026), y con eso el motor podía no ver un horario. Por eso abre la base con `cached_statements=0`.
 
-El motor escucha solo dentro del PC, y no acepta órdenes de una página web abierta en el mismo PC. Cuando se vincula un celular, abre además una entrada en la red de la casa ([cómo se cuida](#8-la-app-de-android)).
+El motor escucha solo dentro del PC, y pide una contraseña interna. Inventa otra cada vez que parte, y la deja en `permiso-8765.txt` para la app y los comandos. Ese archivo lo pueden leer la cuenta de la persona y los administradores del PC, pero no las demás cuentas ni una página web. Sin ella, cualquier programa podía manejar el aire, vincularse como celular y llevarse la clave (comprobado y corregido el 26-12-2026). Un programa abierto con la misma cuenta todavía puede leerla, igual que `aire.json`.
+
+Cuando se vincula un celular, el motor abre además una entrada en la red de la casa ([cómo se cuida](#8-la-app-de-android)).
 
 ### 3. Toda orden se comprueba
 
@@ -153,7 +155,9 @@ En `celular/` están también lo que se ve (`res/`), `compilar.ps1`, que arma el
 
 - **Se vincula comparando un número, sin escribir claves.** El PC y el celular lo calculan con el certificado que vio cada uno, y la persona lo acepta en los dos lados. Si otro equipo de la red se metiera entre medio, los números no serían iguales.
 - **Después se reconocen solos.** El celular recuerda la huella del certificado del PC, y el PC, el sello de la llave que le dio al celular. Todo va cifrado.
-- **La entrada está cerrada si no se usa.** El motor la abre en la puerta 8767 cuando hay un celular vinculado o se está vinculando uno. Si quitas uno, la deja abierta hasta que se entere, por un mes a lo más.
+- **La entrada está cerrada si no se usa.** El motor la abre en la puerta 8767 cuando hay un celular vinculado o se está vinculando uno. Si quitas uno, la deja abierta hasta que se entere, por un mes a lo más. En qué redes deja entrar lo decide el firewall de Windows: conviene que sea solo en las privadas.
+- **Nadie puede ahogar al motor desde la red.** Mientras no sabe quién le habla, lee a lo más 16 KB de cabeceras y 100 KB de datos, y acepta 20 conexiones por equipo y 60 en total. Sin esos topes, un equipo sin vincular lo hacía gastar 280 MB, o dejaba afuera al celular por 10 segundos (medido el 26-12-2026 contra un motor simulado).
+- **La clave no pasa a un celular nuevo.** Al cambiar de teléfono, Android copia los datos de las apps aunque no permitan copias de seguridad. Con la 1.1, el nuevo manejaba el aire sin vincularse; desde la 1.2 hay que vincularlo (comprobado el 26-12-2026 en el emulador). Falta verlo entre dos teléfonos reales.
 - **Un celular solo maneja el aire, los horarios y el historial.** Conectar otro aire, vincular celulares o detener el motor se hace en el PC.
 - **Encuentra al PC y al aire aunque el router les cambie la dirección**, y usa el Wi-Fi aunque el celular prefiera sus datos.
 - **No muestra datos viejos.** Tras 6 segundos sin noticias, borra la temperatura y dice qué pasa.
@@ -172,7 +176,7 @@ Al vincularse, el celular recibe del motor cómo hablarle al aire, y desde ahí 
 | Que no lo hagan los dos | Si el PC contesta, el celular espera a que lo cumpla y no da la orden |
 | Que el PC se entere | Al volver, el celular le cuenta lo que cumplió y lo que se cambió. Si los dos cambiaron el mismo horario, vale lo último |
 
-Comprobado el 24-12-2026 en el emulador, con la pantalla apagada y ahorro de batería: una noche de dos encendidos y dos apagados se cumplió entera, entre 5 y 18 segundos después de cada hora, y el PC la anotó al volver. También cumplió uno de una sola vez, avisó antes de la hora, a los 5 minutos y al resolverse, y tras reiniciarse sus alarmas volvieron sin abrir la app. Fuera de la casa, con el PC a cargo, no dio falsas alarmas. Desde un PC, el mismo código leyó el aire real sin darle órdenes. El 25-12-2026 un celular real siguió solo con el aire real al suspenderse el PC, tras unos segundos. **Falta con un celular real:** una noche completa, y que cada marca lo deje despertar.
+Comprobado el 24-12-2026 en el emulador, con la pantalla apagada y ahorro de batería: una noche de dos encendidos y dos apagados se cumplió entera, entre 5 y 18 segundos después de cada hora, y el PC la anotó al volver. También cumplió uno de una sola vez, avisó antes de la hora, a los 5 minutos y al resolverse, y tras reiniciarse sus alarmas volvieron sin abrir la app. Fuera de la casa, con el PC a cargo, no dio falsas alarmas. Desde un PC, el mismo código leyó el aire real sin darle órdenes. El 25-12-2026 un celular real siguió solo con el aire real al suspenderse el PC, tras unos segundos. Esa noche cumplió solo cinco horarios con el aire real, con el PC suspendido: al primer intento, entre 4 y 5 segundos después de cada hora, y el PC los anotó al volver. **Falta con otras marcas de celular,** porque algunas no dejan despertar a las apps.
 
 **Lo que conviene saber:**
 
