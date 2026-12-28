@@ -183,7 +183,7 @@ Comprobado el 24-12-2026 en el emulador, con la pantalla apagada y ahorro de bat
 - **Tiene que estar en la casa,** con batería y Wi-Fi. Si está afuera y el PC estaba a cargo, no avisa, porque no puede saber qué pasó.
 - **Si se reinicia, sigue recién cuando alguien lo desbloquea.** Antes de eso Android no deja partir a las apps.
 - **Con dos celulares y el PC apagado,** lo que se cambia en uno no llega al otro hasta que vuelva el PC.
-- **Si el PC vuelve antes de 2 horas de un apagado que hizo el celular,** puede repetirlo. Se nota solo si alguien encendió el aire entre medio.
+- **Si el PC vuelve antes de 2 horas de un apagado que hizo el celular,** puede repetirlo, por si el celular no pudo. Se nota solo si alguien encendió el aire entre medio: lo vuelve a apagar, y el historial muestra la hora del PC y no la del celular (comprobado el 27-12-2026 con el aire simulado).
 - **Un celular quitado en el PC** borra la clave la próxima vez que lo encuentra, si es dentro de un mes. Para anularla de inmediato hay que volver a agregar el aire en SmartLife, y conectarlo de nuevo en la app.
 
 ### 10. Cuánto gasta la app
